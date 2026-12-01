@@ -29,20 +29,11 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck (repo tsconfig)
-        run: pnpm run typecheck
-
       - name: Typecheck (published 0.2.0-rc.2 peers)
         run: pnpm run typecheck:ci
 
-      - name: Test
-        run: pnpm test
-
       - name: Coverage
         run: pnpm run test:coverage
-
-      - name: Lint
-        run: pnpm run lint
 
       - name: README sync (five languages)
         run: node scripts/check-readme-sync.mjs
@@ -50,8 +41,8 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Verify self-contained dependency specs
-        run: pnpm run verify:self-contained
+      - name: Check
+        run: pnpm run check
 
       - name: Verify built artifacts
         run: pnpm run verify:artifacts
