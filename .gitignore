@@ -5,3 +5,4 @@ coverage/
 .dsh/
 *.log
 .DS_Store
+.tmp/
