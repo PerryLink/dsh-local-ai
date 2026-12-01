@@ -3,8 +3,8 @@
 > npm package: dsh-local-ai@0.2.28 (released 2026-11-18).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-local-ai-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-local-ai-hero-zh-light.webp" width="100%" alt="dsh-local-ai 配图：左列是插件名与两行价值句；右侧是 provider 补丁面板，三条轨是 ollama（/api/chat NDJSON）、openai:&lt;name&gt;（/v1/chat/completions SSE）与虚线的 cloud 兜底轨，下方是失败边界：首个可见 delta 前回退 next()，IMAGE_OFFLOAD_REQUIRED 抛回">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-zh-light.webp" width="100%" alt="dsh-local-ai 配图：左列是插件名与两行价值句；右侧是 provider 补丁面板，三条轨是 ollama（/api/chat NDJSON）、openai:&lt;name&gt;（/v1/chat/completions SSE）与虚线的 cloud 兜底轨，下方是失败边界：首个可见 delta 前回退 next()，IMAGE_OFFLOAD_REQUIRED 抛回">
 </picture>
 
 # dsh-local-ai
@@ -42,15 +42,15 @@ dsh plugin --profile <name> add dsh-local-ai
 
 ## 它是什么
 
-![dsh-local-ai 真实终端运行](docs/assets/dsh-local-ai-demo.gif)
+![dsh-local-ai 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
 , `dsh-local-ai` 把 Ollama 变成 DeepSeek Harness 的一等本地模型提供方：注册 `ollama` provider 路由，按任务类型或关键词把请求分流到本地模型，并在本地路由产出内容前失败时自动回退云端。五个工具负责模型的发现、拉取、删除、查看与健康检查，`/ollama` 给出一屏状态总览。全部走 Ollama 的 HTTP API（CLI 只用于进程探测），不捆绑任何模型文件，也不新增模型可见输入。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-local-ai-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-local-ai-flow-v5-light.svg" width="100%" alt="dsh-local-ai 结构图：llm/stream 瀑布读出 provider、purpose 与消息文本，route[] 首个命中后分叉到 ollama 或 openai:&lt;name&gt; 两条适配器通道，汇入同一个 StreamChunk；首个可见 delta 之前的失败经 routeLocal 守卫回到 cloud；五个工具与 /ollama 另走管理通道">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-light.svg" width="100%" alt="dsh-local-ai 结构图：llm/stream 瀑布读出 provider、purpose 与消息文本，route[] 首个命中后分叉到 ollama 或 openai:&lt;name&gt; 两条适配器通道，汇入同一个 StreamChunk；首个可见 delta 之前的失败经 routeLocal 守卫回到 cloud；五个工具与 /ollama 另走管理通道">
 </picture>
 
 ## 三步上手

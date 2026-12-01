@@ -3,8 +3,8 @@
 > npm package: dsh-local-ai@0.2.28 (released 2026-11-18).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-local-ai-hero-en-dark.webp">
-  <img src="docs/assets/dsh-local-ai-hero-en-light.webp" width="100%" alt="dsh-local-ai: el nombre y las frases de valor a la izquierda; a la derecha un panel de proveedores — ollama por /api/chat NDJSON, openai:&lt;name&gt; por /v1/chat/completions SSE y cloud como raíl de respaldo discontinuo — con el límite de fallos debajo: next() antes del primer delta visible, IMAGE_OFFLOAD_REQUIRED relanzado">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-light.webp" width="100%" alt="dsh-local-ai: el nombre y las frases de valor a la izquierda; a la derecha un panel de proveedores — ollama por /api/chat NDJSON, openai:&lt;name&gt; por /v1/chat/completions SSE y cloud como raíl de respaldo discontinuo — con el límite de fallos debajo: next() antes del primer delta visible, IMAGE_OFFLOAD_REQUIRED relanzado">
 </picture>
 
 # dsh-local-ai
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-local-ai
 , `dsh-local-ai` convierte Ollama en un proveedor local de primera clase dentro de DeepSeek Harness: registra la ruta del proveedor `ollama`, enruta las peticiones a modelos locales por tipo de tarea o palabra clave y vuelve a la nube automáticamente cuando una ruta local falla antes de producir contenido. Cinco herramientas cubren el descubrimiento, la descarga, la eliminación, la inspección y la salud de los modelos, y `/ollama` ofrece un resumen de estado en una pantalla. Todo habla con la API HTTP de Ollama (la CLI solo se usa para sondear el proceso); no se incluye ningún archivo de modelo y no se inventa ninguna entrada nueva visible para el modelo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-local-ai-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-local-ai-flow-v5-light.svg" width="100%" alt="dsh-local-ai estructura: la cascada llm/stream lee provider, purpose y el texto de los mensajes; route[] se bifurca en el primer acierto hacia la vía ollama u openai:&lt;name&gt;; ambas vías confluyen en un solo StreamChunk; un fallo antes del primer delta visible vuelve a cloud por el guardián routeLocal; las cinco herramientas y /ollama van por un canal de gestión aparte">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-light.svg" width="100%" alt="dsh-local-ai estructura: la cascada llm/stream lee provider, purpose y el texto de los mensajes; route[] se bifurca en el primer acierto hacia la vía ollama u openai:&lt;name&gt;; ambas vías confluyen en un solo StreamChunk; un fallo antes del primer delta visible vuelve a cloud por el guardián routeLocal; las cinco herramientas y /ollama van por un canal de gestión aparte">
 </picture>
 
-![dsh-local-ai: ejecución real de terminal](docs/assets/dsh-local-ai-demo.gif)
+![dsh-local-ai: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
