@@ -56,7 +56,7 @@ try {
   for (const entry of ctx.loader.entries()) await entry.fiber
 
   // Authoritative registries carry the plugin's contributions.
-  const toolNames = ctx.tools.schemas().map(schema => schema.name)
+  const toolNames = ctx.tools.getAll().map(tool => tool.name)
   for (const name of ['ollama_list', 'ollama_show', 'ollama_pull', 'ollama_remove', 'ollama_health']) {
     if (!toolNames.includes(name)) {
       throw new Error(`Loader composition: ${name} tool is missing from the tools registry`)

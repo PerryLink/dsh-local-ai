@@ -8,9 +8,10 @@
 
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@deepseek-ai/dsh-llm'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
 import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
 
@@ -22,11 +23,12 @@ import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
 export async function mountServices(): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
   // 0.2.2 moved raw batch execution behind a pluggable executor: mounting the
   // tool runtime alone leaves ctx.tools.execute() without a provider.
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(CommandRuntime)
   await ctx.plugin(LocalSubprocessRuntime)
   return ctx

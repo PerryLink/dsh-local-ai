@@ -13,7 +13,9 @@
 
 Un plugin headless puramente host-side: descubre, descarga, elimina e inspecciona modelos locales, enruta por tipo de tarea o palabra clave y obtén un resumen de estado con `/ollama`, todo en un mismo bundle.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness.
+
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

@@ -13,7 +13,9 @@
 
 शुद्ध host-side हेडलेस प्लगइन: स्थानीय मॉडल खोजें, खींचें, हटाएँ और निरीक्षण करें, कार्य-प्रकार या कीवर्ड से राउट करें, और `/ollama` से एक-नज़र में स्थिति देखें — सब एक ही bundle में।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+अंतिम सत्यापन: DeepSeek Harness.
+
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

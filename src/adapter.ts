@@ -34,7 +34,7 @@ const STREAM_IDLE_TIMEOUT_CODE = 'LLM_STREAM_IDLE_TIMEOUT'
  * encoded-byte cap per image (a protocol default, not a tunable — the
  * attachment service owns admission limits).
  */
-const REQUEST_IMAGE_TARGET: ImageRequestTarget = { width: 2048, height: 2048, maxBytes: 10 * 1024 * 1024 }
+const REQUEST_IMAGE_TARGET: ImageRequestTarget = { width: 2048, height: 2048, maxImageBytes: 10 * 1024 * 1024, imageTargetBytes: 10 * 1024 * 1024 }
 
 /** Constructor options for {@link OllamaAdapter}. */
 export interface OllamaAdapterOptions {

@@ -25,9 +25,15 @@ const builtEntry = join(repositoryRoot, 'lib', 'index.js')
 /** One cordis.yml: real service rows, then the built plugin row with config. */
 function configFor(pluginRow: string, configLines: string[] = []): string {
   return [
+    "- id: session",
+    "  name: '@deepseek-ai/dsh-session-store'",
+    "- id: session-data-persisted",
+    "  name: '@deepseek-ai/dsh-session-data-persisted'",
+    "- name: '@deepseek-ai/dsh-session-projection'",
     "- name: '@deepseek-ai/dsh-llm'",
     "- name: '@deepseek-ai/dsh-system-prompt'",
     "- name: '@deepseek-ai/dsh-tools'",
+    "- name: '@deepseek-ai/dsh-tool-registry-native'",
     "- name: '@deepseek-ai/dsh-commands'",
     "- name: '@deepseek-ai/dsh-subprocess-local'",
     `- name: ${JSON.stringify(pluginRow)}`,

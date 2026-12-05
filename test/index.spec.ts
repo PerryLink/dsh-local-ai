@@ -59,7 +59,7 @@ describe('apply', () => {
     const providers = ctx.llm.listProviders()
     expect(providers.some(provider => provider.id === 'ollama')).toBe(true)
 
-    const toolNames = ctx.tools.schemas().map(schema => schema.name)
+    const toolNames = ctx.tools.getAll().map(tool => tool.name)
     expect(toolNames).toEqual(expect.arrayContaining(['ollama_list', 'ollama_show', 'ollama_pull', 'ollama_remove', 'ollama_health']))
 
     await fiber.dispose()
