@@ -10,7 +10,7 @@ onlyBuiltDependencies:
 # minimum-release-age window; exclude the whole harness scope so installs
 # resolve regardless of release age.
 minimumReleaseAgeExclude:
-  - '@deepseek-ai/* || 0.2.3-alpha.4'
+  - '@deepseek-ai/*'
   - '@deepseek-ai/cordis@4.2.0-alpha.3'
   - '@deepseek-ai/cosmokit@1.10.0-alpha.3'
   - '@deepseek-ai/dsh-agent@0.2.3-alpha.4'
