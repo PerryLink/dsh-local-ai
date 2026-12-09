@@ -13,6 +13,16 @@
         baseURL: http://127.0.0.1:11434
         # Per-request HTTP timeout in milliseconds.
         requestTimeoutMs: 30000
+        # Idle timeout (ms) for purpose=compaction requests. Kept independent
+        # from requestTimeoutMs: local compaction of a large context can run
+        # for minutes and must not inherit the 30 s chat deadline.
+        compactionTimeoutMs: 1800000
+        # Maximum concurrent generations per local provider. Excess requests
+        # queue (compaction ahead of chat) and fall back to the cloud when
+        # queueTimeoutMs expires.
+        maxConcurrentRequests: 2
+        # Maximum queue wait (ms) for a provider slot before falling back.
+        queueTimeoutMs: 30000
         # Subprocess terminate grace (ms) for the health-check CLI probe.
         graceMs: 15000
         # Combined context capacity used when a model has no exact value.

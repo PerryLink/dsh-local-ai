@@ -20,6 +20,7 @@ import type { FetchLike } from './ollama.ts'
 import { serializeRequest } from './serialize.ts'
 import { translate } from './translate.ts'
 import type { ResolvedConfig } from './config.ts'
+import { effectiveTimeoutMs, isCompactionRequest, RequestGate } from './limits.ts'
 
 /** Idle-timeout abort code stamped onto a stalled stream's timeout reason. */
 const STREAM_IDLE_TIMEOUT_CODE = 'LLM_STREAM_IDLE_TIMEOUT'
@@ -72,6 +73,9 @@ export class OllamaAdapter extends LlmAdapter {
    * of once per request. Pull/remove invalidate explicitly.
    */
   private readonly visionCache = new Map<string, { readonly vision: boolean; readonly at: number }>()
+
+  /** Admission control shared by every stream this provider serves. */
+  private gate: RequestGate | undefined
 
   constructor(private readonly options: OllamaAdapterOptions) {
     super()
@@ -159,44 +163,56 @@ export class OllamaAdapter extends LlmAdapter {
     // this whole request, so an in-flight stream never observes a config change
     // and the next call re-resolves.
     const resolved = this.options.config()
-    const consumer = new AbortController()
-    const upstream = options.signal === undefined
-      ? consumer.signal
-      : AbortSignal.any([options.signal, consumer.signal])
-    using watchdog = idleWatchdog(upstream, resolved.requestTimeoutMs, STREAM_IDLE_TIMEOUT_CODE)
-    const iterator = this.request(options, resolved, watchdog.signal)[Symbol.asyncIterator]()
-    let exhausted = false
+    const timeoutMs = effectiveTimeoutMs(options, resolved)
+    this.gate ??= new RequestGate(resolved.maxConcurrentRequests)
+    const release = await this.gate.acquire({
+      signal: options.signal,
+      timeoutMs: resolved.queueTimeoutMs,
+      priority: isCompactionRequest(options),
+      label: 'Ollama',
+    })
     try {
-      while (true) {
-        const result = await watchdog.next(iterator)
-        if (result.done) {
-          exhausted = true
-          return
+      const consumer = new AbortController()
+      const upstream = options.signal === undefined
+        ? consumer.signal
+        : AbortSignal.any([options.signal, consumer.signal])
+      using watchdog = idleWatchdog(upstream, timeoutMs, STREAM_IDLE_TIMEOUT_CODE)
+      const iterator = this.request(options, resolved, watchdog.signal)[Symbol.asyncIterator]()
+      let exhausted = false
+      try {
+        while (true) {
+          const result = await watchdog.next(iterator)
+          if (result.done) {
+            exhausted = true
+            return
+          }
+          yield result.value
         }
-        yield result.value
+      } catch (error: unknown) {
+        if (timeoutOf(watchdog.signal, STREAM_IDLE_TIMEOUT_CODE) !== undefined) {
+          throw new LlmError(
+            `Ollama stream idle timeout after ${timeoutMs}ms`,
+            'TIMEOUT',
+            { cause: error },
+          )
+        }
+        if (options.signal?.aborted) {
+          throw new LlmError('Ollama request aborted by caller', 'ABORTED', { cause: error })
+        }
+        if (error instanceof LlmError) throw error
+        throw new LlmError(`Ollama API stream from ${sanitizeEndpoint(resolved.baseURL)} failed`, 'TRANSPORT', { cause: error })
+      } finally {
+        consumer.abort('Ollama stream consumer stopped')
+        if (!exhausted && iterator.return !== undefined) {
+          try {
+            await iterator.return()
+          } catch (_abortedTransportTeardown) {
+            // The consumer controller already owns termination; a return-time abort cannot add a second outcome.
+          }
+        }
       }
-    } catch (error: unknown) {
-      if (timeoutOf(watchdog.signal, STREAM_IDLE_TIMEOUT_CODE) !== undefined) {
-        throw new LlmError(
-          `Ollama stream idle timeout after ${resolved.requestTimeoutMs}ms`,
-          'TIMEOUT',
-          { cause: error },
-        )
-      }
-      if (options.signal?.aborted) {
-        throw new LlmError('Ollama request aborted by caller', 'ABORTED', { cause: error })
-      }
-      if (error instanceof LlmError) throw error
-      throw new LlmError(`Ollama API stream from ${sanitizeEndpoint(resolved.baseURL)} failed`, 'TRANSPORT', { cause: error })
     } finally {
-      consumer.abort('Ollama stream consumer stopped')
-      if (!exhausted && iterator.return !== undefined) {
-        try {
-          await iterator.return()
-        } catch (_abortedTransportTeardown) {
-          // The consumer controller already owns termination; a return-time abort cannot add a second outcome.
-        }
-      }
+      release()
     }
   }
 

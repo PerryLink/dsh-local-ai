@@ -1,10 +1,70 @@
 # Changelog
 
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.2.34] - 2026-12-09
+
+### Changed
+
+- Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+
+### Fixed
+
+- **Compaction no longer times out on the chat deadline (#30).** A compaction request carries `purpose: 'compaction'`; both adapters now apply the independent `compactionTimeoutMs` (default 30 minutes) to it instead of `requestTimeoutMs` (default 30 seconds), so a busy local server cannot kill the one call a session needs to recover.
+- **Local providers admit a bounded number of generations (#30).** A per-provider semaphore caps concurrent streams at `maxConcurrentRequests` (default 2); excess requests queue with compaction ahead of chat, give up after `queueTimeoutMs` (default 30 seconds), and fall back to the cloud before any content exists, so a saturated provider can no longer park a session. Regression coverage includes saturated local providers with a compaction fallback and recovery.
+
+## [0.2.33] - 2026-11-26
+
+### Fixed
+
+- **The published 0.2.32 artifact carried the previous version constant.** 0.2.32 was published with lifecycle scripts skipped, so its tarball shipped the pre-bump `lib/` and read `VERSION` 0.2.31 in `lib/index.js`, `lib/types/version.js` and `src/version.ts` while `package.json` said 0.2.32. The repository source was already synced; this patch republishes the same code with `prepare` rebuilding `lib/` during publish, so every copy of the constant reads 0.2.33. No behaviour change.
+
+## [0.2.32] - 2026-11-24
+
+### Changed
+
+- **`engines.dsh` is a single `>=0.2.0-0 <0.4.0-0` range.** The append-only union of the 0.1.x/0.2.0/0.2.1/0.2.2/0.2.3 clauses is replaced by one range that admits every 0.2.x-0.3.x host line, so the community plugin index's `0.2.0-0` admission line accepts the published package. Peer dependency ranges and devDependency pins are unchanged; no source or behaviour change.
+- Sync `src/version.ts` with the package version so `test/version.spec.ts` passes again.
+
+## [0.2.31] - 2026-11-22
+
+### Changed
+
+- Marketplace display metadata: icon, localized title/description, author.
+
+## [0.2.30] - 2026-11-22
+
+- Compatibility: declare DeepSeek Harness 0.2.3-alpha.1 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+
 ## [0.2.29] - 2026-11-20
 
 ### Fixed
 
 - **A vLLM/Qwen thinking model's chain of thought was silently dropped when the server used the `delta.reasoning` spelling instead of `delta.reasoning_content` (#31).** The OpenAI-compatible adapter only read `delta.reasoning_content`, so `--reasoning-parser qwen3` streams (which use `delta.reasoning`) produced no `reasoning-delta` chunks; the tokens still arrived and counted towards the response, but nothing rendered and the reported time-to-first-token excluded them. Both spellings are now accepted (preferring `reasoning_content` when both appear), with a regression case covering a reasoning-only SSE stream.
+
+## [0.2.28] - 2026-11-18
+
+### Fixed
+
+- **The declared host corridor was narrower than the ecosystem's, and the
+  ecosystem's own tripwire rejects it.** `engines.dsh` and all
+  `@deepseek-ai/dsh-*` peer bands ended the 0.2 line with
+  `>=0.2.0-rc.1 <0.3.0-0`, which admits only the 0.2.0 prerelease tuple. Under
+  the loader's `semver.satisfies(runtime, range, { includePrerelease: true })`
+  (node-semver keys the prerelease rule on the exact [major, minor, patch]
+  tuple) the published `alpha` dist-tag was **not admitted**:
+  `node scripts/check-peer-range-latest.mjs --range '<old range>'` printed
+  `alpha 0.2.1-alpha.2  NOT ADMITTED` and exited 1. The bands now carry the
+  family's canonical six-clause range, so `latest`, `next` and `alpha` are all
+  admitted; nothing was narrowed, and every 0.1.x clause down to
+  `0.1.2-rc.1` is unchanged. Verified against the host's own gate
+  (`evaluatePluginCompatibility` from `dsh-app-boot`) on both
+  `0.2.1-alpha.1` and `0.2.0-rc.2`.
 
 ## [0.2.26] - 2026-11-13
 
@@ -43,60 +103,6 @@
 - **Thinking models now receive Ollama's `think` flag.** `/api/chat` omitted it, so reasoning was never produced for local thinking models even though the NDJSON reader already mapped `message.thinking` to a reasoning block. The flag is inferred from the model id (`r1`/`qwen3`/`think`/`reasoning`) and can be overridden per model mapping with `think: true|false`.
 - Compatibility: add `@deepseek-ai/dsh-working-directory` to devDependencies; keep the existing 0.2.x engines/peer bands.
 
-All notable changes to this project are documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-
-## [Unreleased]
-
-## [0.2.34] - 2026-12-05
-
-- Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
-
-## [0.2.33] - 2026-11-26
-
-### Fixed
-
-- **The published 0.2.32 artifact carried the previous version constant.** 0.2.32 was published with lifecycle scripts skipped, so its tarball shipped the pre-bump `lib/` and read `VERSION` 0.2.31 in `lib/index.js`, `lib/types/version.js` and `src/version.ts` while `package.json` said 0.2.32. The repository source was already synced; this patch republishes the same code with `prepare` rebuilding `lib/` during publish, so every copy of the constant reads 0.2.33. No behaviour change.
-
-## [0.2.32] - 2026-11-24
-
-### Changed
-
-- **`engines.dsh` is a single `>=0.2.0-0 <0.4.0-0` range.** The append-only union of the 0.1.x/0.2.0/0.2.1/0.2.2/0.2.3 clauses is replaced by one range that admits every 0.2.x-0.3.x host line, so the community plugin index's `0.2.0-0` admission line accepts the published package. Peer dependency ranges and devDependency pins are unchanged; no source or behaviour change.
-- Sync `src/version.ts` with the package version so `test/version.spec.ts` passes again.
-
-## [0.2.31] - 2026-11-22
-
-### Changed
-
-- Marketplace display metadata: icon, localized title/description, author.
-
-## [0.2.30] - 2026-11-22
-
-- Compatibility: declare DeepSeek Harness 0.2.3-alpha.1 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
-
-## [0.2.28] - 2026-11-18
-
-### Fixed
-
-- **The declared host corridor was narrower than the ecosystem's, and the
-  ecosystem's own tripwire rejects it.** `engines.dsh` and all
-  `@deepseek-ai/dsh-*` peer bands ended the 0.2 line with
-  `>=0.2.0-rc.1 <0.3.0-0`, which admits only the 0.2.0 prerelease tuple. Under
-  the loader's `semver.satisfies(runtime, range, { includePrerelease: true })`
-  (node-semver keys the prerelease rule on the exact [major, minor, patch]
-  tuple) the published `alpha` dist-tag was **not admitted**:
-  `node scripts/check-peer-range-latest.mjs --range '<old range>'` printed
-  `alpha 0.2.1-alpha.2  NOT ADMITTED` and exited 1. The bands now carry the
-  family's canonical six-clause range, so `latest`, `next` and `alpha` are all
-  admitted; nothing was narrowed, and every 0.1.x clause down to
-  `0.1.2-rc.1` is unchanged. Verified against the host's own gate
-  (`evaluatePluginCompatibility` from `dsh-app-boot`) on both
-  `0.2.1-alpha.1` and `0.2.0-rc.2`.
-
 ## [0.2.19] - 2026-10-10
 
 ### Changed
@@ -108,13 +114,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Both frames are that plugin's own output — the card is generated by running its
   code over its own fixture, not drawn by hand.
 
-
 ## [0.2.18] - 2026-10-05
 
 ### Changed
 
 - Correct the release date in the previous section, which was stamped with the literal string `undefined` by the release stamper. No content or behaviour change; the version is bumped only because npm will not republish an existing version.
-
 
 ## [0.2.17] - 2026-10-05
 
@@ -154,6 +158,7 @@ undefined
 ### Changed
 
 - The release workflow now publishes through **npm trusted publishing** (OIDC) instead of the long-lived `NPM_TOKEN` secret: npm is upgraded to >= 11.5.1 first, the publish step reads no secret, and the "NPM_TOKEN is not set -> skip" guard was removed so a missing publisher can no longer turn a release into a silent no-op.
+
 ## [0.2.11] - 2026-09-18
 
 ### Fixed
@@ -177,6 +182,7 @@ undefined
 ### Fixed
 
 - The release workflow claimed provenance but never passed the flag: it runs `npm publish --access public`, and npm only attests a token-based publish when `--provenance` is given explicitly. The publish step is now `npm publish --access public --provenance`, matching `dsh-github` and `dsh-plugin-guide`. Takes effect from the next release; an already-published version cannot gain attestations retroactively.
+
 ## [0.2.9] - 2026-09-10
 
 ### Fixed
@@ -224,7 +230,6 @@ undefined
 ### Docs
 
 - Refresh the five-language README support-version wording: the verified GitHub tag `dsh-v0.1.3-alpha.1` now leads the compatibility claim, while npm `0.1.2-rc.1` stays the published dependency-pin line (peers `>=0.1.2-rc.1 <0.2.0`); no behavior change.
-
 
 ## [0.2.4] - 2026-09-04
 

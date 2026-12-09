@@ -18,6 +18,7 @@ import type { FetchLike } from './ollama.ts'
 import { serializeRequest } from './openai-serialize.ts'
 import { translateOpenAIStream } from './openai-translate.ts'
 import type { ResolvedOpenAIBackend } from './config.ts'
+import { effectiveTimeoutMs, isCompactionRequest, RequestGate } from './limits.ts'
 
 /** Idle-timeout abort code stamped onto a stalled stream's timeout reason. */
 const STREAM_IDLE_TIMEOUT_CODE = 'LLM_STREAM_IDLE_TIMEOUT'
@@ -36,6 +37,9 @@ export interface OpenAICompatibleAdapterOptions {
  * id through the backend's model mapping (identity when unmapped).
  */
 export class OpenAICompatibleAdapter extends LlmAdapter {
+  /** Admission control shared by every stream this backend serves. */
+  private gate: RequestGate | undefined
+
   constructor(private readonly options: OpenAICompatibleAdapterOptions) {
     super()
   }
@@ -78,44 +82,56 @@ export class OpenAICompatibleAdapter extends LlmAdapter {
 
   async * stream(options: GenerateOptions): AsyncIterable<StreamChunk> {
     const backend = this.options.config()
-    const consumer = new AbortController()
-    const upstream = options.signal === undefined
-      ? consumer.signal
-      : AbortSignal.any([options.signal, consumer.signal])
-    using watchdog = idleWatchdog(upstream, backend.requestTimeoutMs, STREAM_IDLE_TIMEOUT_CODE)
-    const iterator = this.request(options, backend, watchdog.signal)[Symbol.asyncIterator]()
-    let exhausted = false
+    const timeoutMs = effectiveTimeoutMs(options, backend)
+    this.gate ??= new RequestGate(backend.maxConcurrentRequests)
+    const release = await this.gate.acquire({
+      signal: options.signal,
+      timeoutMs: backend.queueTimeoutMs,
+      priority: isCompactionRequest(options),
+      label: `OpenAI-compatible (${backend.name})`,
+    })
     try {
-      while (true) {
-        const result = await watchdog.next(iterator)
-        if (result.done) {
-          exhausted = true
-          return
+      const consumer = new AbortController()
+      const upstream = options.signal === undefined
+        ? consumer.signal
+        : AbortSignal.any([options.signal, consumer.signal])
+      using watchdog = idleWatchdog(upstream, timeoutMs, STREAM_IDLE_TIMEOUT_CODE)
+      const iterator = this.request(options, backend, watchdog.signal)[Symbol.asyncIterator]()
+      let exhausted = false
+      try {
+        while (true) {
+          const result = await watchdog.next(iterator)
+          if (result.done) {
+            exhausted = true
+            return
+          }
+          yield result.value
         }
-        yield result.value
+      } catch (error: unknown) {
+        if (timeoutOf(watchdog.signal, STREAM_IDLE_TIMEOUT_CODE) !== undefined) {
+          throw new LlmError(
+            `OpenAI-compatible stream idle timeout after ${timeoutMs}ms`,
+            'TIMEOUT',
+            { cause: error },
+          )
+        }
+        if (options.signal?.aborted) {
+          throw new LlmError('OpenAI-compatible request aborted by caller', 'ABORTED', { cause: error })
+        }
+        if (error instanceof LlmError) throw error
+        throw new LlmError(`OpenAI-compatible API stream from ${sanitizeEndpoint(backend.baseURL)} failed`, 'TRANSPORT', { cause: error })
+      } finally {
+        consumer.abort('OpenAI-compatible stream consumer stopped')
+        if (!exhausted && iterator.return !== undefined) {
+          try {
+            await iterator.return()
+          } catch (_abortedTransportTeardown) {
+            // The consumer controller already owns termination; a return-time abort cannot add a second outcome.
+          }
+        }
       }
-    } catch (error: unknown) {
-      if (timeoutOf(watchdog.signal, STREAM_IDLE_TIMEOUT_CODE) !== undefined) {
-        throw new LlmError(
-          `OpenAI-compatible stream idle timeout after ${backend.requestTimeoutMs}ms`,
-          'TIMEOUT',
-          { cause: error },
-        )
-      }
-      if (options.signal?.aborted) {
-        throw new LlmError('OpenAI-compatible request aborted by caller', 'ABORTED', { cause: error })
-      }
-      if (error instanceof LlmError) throw error
-      throw new LlmError(`OpenAI-compatible API stream from ${sanitizeEndpoint(backend.baseURL)} failed`, 'TRANSPORT', { cause: error })
     } finally {
-      consumer.abort('OpenAI-compatible stream consumer stopped')
-      if (!exhausted && iterator.return !== undefined) {
-        try {
-          await iterator.return()
-        } catch (_abortedTransportTeardown) {
-          // The consumer controller already owns termination; a return-time abort cannot add a second outcome.
-        }
-      }
+      release()
     }
   }
 

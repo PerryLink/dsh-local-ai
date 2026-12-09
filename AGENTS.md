@@ -14,8 +14,9 @@ official plugin contract; this file records repo-local decisions.
 - `src/ollama.ts` — zero-dependency HTTP client (`fetch`): `/api/tags`, `/api/ps`, `/api/show`, `/api/pull`, `/api/delete`, `/api/version`, and the streaming `/api/chat` POST. `fetch` is injectable for tests.
 - `src/health.ts` — API health (HTTP `/api/version`) and process health (the `ollama list` CLI probe through the real `ctx.subprocess`), as two independent signals.
 - `src/route.ts` — pure routing decision (`purpose` / keyword / `always`, first match wins) plus the streaming `routeLocal` helper with automatic cloud fallback.
+- `src/limits.ts` — per-local-provider admission control (`maxConcurrentRequests`), the compaction-priority queue (`queueTimeoutMs`), and the purpose-aware deadlines (`requestTimeoutMs` for chat, the independent `compactionTimeoutMs` for compaction).
 - `src/sanitize.ts` — display/log sanitization (pure functions): endpoint userinfo/secret-query redaction, path home-directory redaction, control-character stripping, length bounds.
-- `scripts/` — `prepare.mjs` (build), `verify-self-contained.mjs`, `verify-artifacts.mjs`, `check-readme-sync.mjs` (five-language gate), `check-lockfile-drift.mjs` (package.json/pnpm-lock.yaml agreement), `release.mjs` (bump + stamp + gates + commit + tag, never pushes), `changelog-section.mjs`.
+- `scripts/` — `prepare.mjs` (build), `verify-self-contained.mjs`, `verify-artifacts.mjs`, `check-readme-sync.mjs` (five-language + version gate), `readme-version.mjs` / `sync-readme-version.mjs` (generate README version lines from package.json + CHANGELOG.md), `check-lockfile-drift.mjs` (package.json/pnpm-lock.yaml agreement), `release.mjs` (bump + stamp + README sync + gates + commit + tag, never pushes), `changelog-section.mjs`.
 - `test/` — vitest; REAL `Context`/`LlmRuntime`/`SystemPrompt`+`ToolRuntime`/`CommandRuntime`/local subprocess from the installed (pinned `0.1.6-alpha.2`) peers. Only the network edge (global `fetch`) is scripted.
 
 ## Hard rules applied here

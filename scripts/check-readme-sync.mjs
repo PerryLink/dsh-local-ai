@@ -2,10 +2,12 @@
 // Five-language README sync gate: the Chinese file is the source of truth.
 // Every translation must carry the same `## ` section headings in the same
 // order and the same configuration-table keys, so a config change cannot
-// ship without its translations.
+// ship without its translations. Version lines are generated from
+// package.json + CHANGELOG.md and must match those sources everywhere.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readPackageVersion, readReleaseDate, readmeVersionFailures } from './readme-version.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const LANGUAGES = [
@@ -61,6 +63,13 @@ if (!existsSync(refPath)) {
 const refText = readFileSync(refPath, 'utf8')
 const refHeadings = headingsOf(refText)
 const refKeys = configKeysOf(refText)
+const packageVersion = readPackageVersion()
+const releaseDate = readReleaseDate(packageVersion)
+if (releaseDate === undefined) {
+  failures.push(`CHANGELOG.md: no dated section for the package.json version ${packageVersion}`)
+} else {
+  failures.push(...readmeVersionFailures(reference[0], refText, packageVersion, releaseDate))
+}
 
 for (const [file, label] of LANGUAGES.slice(1)) {
   const filePath = path.join(root, file)
@@ -86,6 +95,9 @@ for (const [file, label] of LANGUAGES.slice(1)) {
       failures.push(`${file}: config key ${index + 1} is ${JSON.stringify(keys[index])}, expected ${JSON.stringify(refKeys[index])}`)
     }
   }
+  if (releaseDate !== undefined) {
+    failures.push(...readmeVersionFailures(file, text, packageVersion, releaseDate))
+  }
 }
 
 if (failures.length > 0) {
@@ -93,4 +105,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`  - ${failure}`)
   process.exit(1)
 }
-console.log(`readme-sync: all ${LANGUAGES.length} READMEs share section structure and config keys`)
+console.log(`readme-sync: all ${LANGUAGES.length} READMEs share section structure, config keys, and the generated version lines`)

@@ -64,6 +64,12 @@ export interface Config {
   baseURL?: string
   /** Per-request HTTP timeout in milliseconds. */
   requestTimeoutMs?: number
+  /** Idle timeout for `purpose: 'compaction'` requests, independent of {@link requestTimeoutMs}. */
+  compactionTimeoutMs?: number
+  /** Maximum concurrent generations per local provider; excess requests queue (compaction first). */
+  maxConcurrentRequests?: number
+  /** Maximum queue wait for a local-provider slot before the request fails to its fallback. */
+  queueTimeoutMs?: number
   /** Subprocess terminate grace in milliseconds (health-check CLI). */
   graceMs?: number
   /** Context capacity used when a model has no exact value. */
@@ -114,6 +120,9 @@ export interface ResolvedOpenAIBackend {
   readonly maxTokens: number
   readonly temperature?: number
   readonly requestTimeoutMs: number
+  readonly compactionTimeoutMs: number
+  readonly maxConcurrentRequests: number
+  readonly queueTimeoutMs: number
   readonly models: readonly ResolvedModelMapping[]
 }
 
@@ -121,6 +130,9 @@ export interface ResolvedOpenAIBackend {
 export interface ResolvedConfig {
   readonly baseURL: string
   readonly requestTimeoutMs: number
+  readonly compactionTimeoutMs: number
+  readonly maxConcurrentRequests: number
+  readonly queueTimeoutMs: number
   readonly graceMs: number
   readonly defaultContextWindow: number
   readonly maxTokens: number
@@ -136,6 +148,9 @@ export interface ResolvedConfig {
 export const Config: z<Config> = z.object({
   baseURL: z.string().default('http://127.0.0.1:11434'),
   requestTimeoutMs: z.number().default(30_000),
+  compactionTimeoutMs: z.number().default(1_800_000),
+  maxConcurrentRequests: z.number().default(2),
+  queueTimeoutMs: z.number().default(30_000),
   graceMs: z.number().default(15_000),
   defaultContextWindow: z.number().default(8192),
   maxTokens: z.number().default(4096),
@@ -231,6 +246,24 @@ export function resolveConfig(config: Config = {}): ResolvedConfig {
   const requestTimeoutMs = config.requestTimeoutMs ?? 30_000
   assertPositiveInt('requestTimeoutMs', requestTimeoutMs)
 
+  // Compaction is a long auxiliary call, not a chat turn: it gets its own
+  // (much larger) idle deadline so a busy local server cannot kill the one
+  // request a session needs to recover. It is never derived from
+  // requestTimeoutMs.
+  const compactionTimeoutMs = config.compactionTimeoutMs ?? 1_800_000
+  assertPositiveInt('compactionTimeoutMs', compactionTimeoutMs)
+
+  // Admission control per local provider: excess generations wait in a FIFO
+  // queue instead of piling onto a single local server.
+  const maxConcurrentRequests = config.maxConcurrentRequests ?? 2
+  assertPositiveInt('maxConcurrentRequests', maxConcurrentRequests)
+
+  // A queued request gives up waiting for a slot after this deadline, so a
+  // saturated provider can never park a conversation indefinitely; routing
+  // then falls back to the cloud before any local content exists.
+  const queueTimeoutMs = config.queueTimeoutMs ?? 30_000
+  assertPositiveInt('queueTimeoutMs', queueTimeoutMs)
+
   const graceMs = config.graceMs ?? 15_000
   assertPositiveInt('graceMs', graceMs)
 
@@ -274,6 +307,9 @@ export function resolveConfig(config: Config = {}): ResolvedConfig {
       maxTokens: backendMaxTokens,
       ...backendTemperature === undefined ? {} : { temperature: backendTemperature },
       requestTimeoutMs,
+      compactionTimeoutMs,
+      maxConcurrentRequests,
+      queueTimeoutMs,
       models: resolveMappings(backend.models, `backends[${index}].models`),
     }
   })
@@ -307,6 +343,9 @@ export function resolveConfig(config: Config = {}): ResolvedConfig {
   return {
     baseURL,
     requestTimeoutMs,
+    compactionTimeoutMs,
+    maxConcurrentRequests,
+    queueTimeoutMs,
     graceMs,
     defaultContextWindow,
     maxTokens,

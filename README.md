@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.28 (released 2026-11-18).
+> npm package: dsh-local-ai@0.2.34 (released 2026-12-09).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-zh-dark.webp">
@@ -9,7 +9,7 @@
 
 # dsh-local-ai
 
-当前版本 `0.2.31`。
+当前版本 `0.2.34`。
 
 **把 Ollama 接进 DeepSeek Harness，让本地模型成为可路由的一等提供方——请求按规则走本地，失败自动回退云端。**
 
@@ -189,6 +189,9 @@ health ──▶ /api/version（API）+ ollama list（进程）
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | Ollama HTTP API 基础 URL；会追加 `/api/*` 路径 |
 | `requestTimeoutMs` | `30000` | 单次请求 HTTP 超时（毫秒） |
+| `compactionTimeoutMs` | `1800000` | 压缩请求（`purpose: compaction`）的空闲超时（毫秒），独立于 `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | 每个本地 provider 的最大并发流数；超出的请求排队（compaction 优先） |
+| `queueTimeoutMs` | `30000` | 等待本地 provider 槽位的最长时间（毫秒），超时后回退云端 |
 | `defaultContextWindow` | `8192` | 模型无精确值时的上下文容量 |
 | `maxTokens` | `4096` | 模型无精确值时的单请求输出上限 |
 | `vision` | `true` | 模型报告 vision 能力时声明并序列化图片支持；`false` 保持纯文本路由 |
@@ -197,12 +200,15 @@ health ──▶ /api/version（API）+ ollama list（进程）
 | `route` | `[]` | 本地模型路由规则（首个命中生效） |
 
 <details>
-<summary>完整配置表（27 个键）</summary>
+<summary>完整配置表（30 个键）</summary>
 
 | 键 | 默认值 | 含义 |
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | Ollama HTTP API 基础 URL；会追加 `/api/*` 路径 |
 | `requestTimeoutMs` | `30000` | 单次请求 HTTP 超时（毫秒） |
+| `compactionTimeoutMs` | `1800000` | 压缩请求（`purpose: compaction`）的空闲超时（毫秒），独立于 `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | 每个本地 provider 的最大并发流数；超出的请求排队（compaction 优先） |
+| `queueTimeoutMs` | `30000` | 等待本地 provider 槽位的最长时间（毫秒），超时后回退云端 |
 | `graceMs` | `15000` | 健康检查 CLI 探测的子进程终止宽限 |
 | `defaultContextWindow` | `8192` | 模型无精确值时的上下文容量 |
 | `maxTokens` | `4096` | 模型无精确值时的单请求输出上限 |

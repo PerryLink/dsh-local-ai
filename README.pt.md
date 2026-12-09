@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.28 (released 2026-11-18).
+> npm package: dsh-local-ai@0.2.34 (released 2026-12-09).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
@@ -189,6 +189,9 @@ Chaves mais usadas:
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | URL base da API HTTP do Ollama; os caminhos `/api/*` são anexados |
 | `requestTimeoutMs` | `30000` | Timeout HTTP por requisição (milissegundos) |
+| `compactionTimeoutMs` | `1800000` | Tempo limite de inatividade (ms) para requisições de compactação; independente de `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | Máximo de streams simultâneos por provedor local; requisições excedentes entram na fila (compactação primeiro) |
+| `queueTimeoutMs` | `30000` | Espera máxima na fila (ms) por uma vaga local antes de voltar à nuvem |
 | `defaultContextWindow` | `8192` | Capacidade de contexto quando um modelo não tem valor exato |
 | `maxTokens` | `4096` | Limite de saída por requisição quando um modelo não tem valor exato |
 | `vision` | `true` | Declara e serializa suporte a imagem quando o modelo reporta vision; `false` mantém a rota somente texto |
@@ -197,12 +200,15 @@ Chaves mais usadas:
 | `route` | `[]` | Regras de roteamento para modelos locais (a primeira correspondência vence) |
 
 <details>
-<summary>Tabela de configuração completa (27 chaves)</summary>
+<summary>Tabela de configuração completa (30 chaves)</summary>
 
 | Chave | Padrão | Significado |
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | URL base da API HTTP do Ollama; os caminhos `/api/*` são anexados |
 | `requestTimeoutMs` | `30000` | Timeout HTTP por requisição (milissegundos) |
+| `compactionTimeoutMs` | `1800000` | Tempo limite de inatividade (ms) para requisições de compactação; independente de `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | Máximo de streams simultâneos por provedor local; requisições excedentes entram na fila (compactação primeiro) |
+| `queueTimeoutMs` | `30000` | Espera máxima na fila (ms) por uma vaga local antes de voltar à nuvem |
 | `graceMs` | `15000` | Carência de terminação do subprocesso para a sonda CLI de saúde |
 | `defaultContextWindow` | `8192` | Capacidade de contexto quando um modelo não tem valor exato |
 | `maxTokens` | `4096` | Limite de saída por requisição quando um modelo não tem valor exato |

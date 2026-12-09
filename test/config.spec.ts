@@ -13,6 +13,9 @@ describe('Config schema', () => {
     const resolved = Config({})
     expect(resolved.baseURL).toBe('http://127.0.0.1:11434')
     expect(resolved.requestTimeoutMs).toBe(30_000)
+    expect(resolved.compactionTimeoutMs).toBe(1_800_000)
+    expect(resolved.maxConcurrentRequests).toBe(2)
+    expect(resolved.queueTimeoutMs).toBe(30_000)
     expect(resolved.graceMs).toBe(15_000)
     expect(resolved.defaultContextWindow).toBe(8192)
     expect(resolved.maxTokens).toBe(4096)
@@ -43,6 +46,23 @@ describe('resolveConfig', () => {
   it('rejects a non-positive request timeout', () => {
     expect(() => resolveConfig({ requestTimeoutMs: 0 })).toThrow(/requestTimeoutMs/u)
     expect(() => resolveConfig({ requestTimeoutMs: -5 })).toThrow(/requestTimeoutMs/u)
+  })
+
+  it('keeps the compaction timeout independent and rejects a non-positive value', () => {
+    const resolved = resolveConfig({ requestTimeoutMs: 1_000, compactionTimeoutMs: 900_000 })
+    expect(resolved.requestTimeoutMs).toBe(1_000)
+    expect(resolved.compactionTimeoutMs).toBe(900_000)
+    expect(() => resolveConfig({ compactionTimeoutMs: 0 })).toThrow(/compactionTimeoutMs/u)
+    expect(() => resolveConfig({ compactionTimeoutMs: 1.5 })).toThrow(/compactionTimeoutMs/u)
+  })
+
+  it('rejects a non-positive concurrency limit', () => {
+    expect(() => resolveConfig({ maxConcurrentRequests: 0 })).toThrow(/maxConcurrentRequests/u)
+    expect(() => resolveConfig({ maxConcurrentRequests: -1 })).toThrow(/maxConcurrentRequests/u)
+    expect(() => resolveConfig({ maxConcurrentRequests: 1.5 })).toThrow(/maxConcurrentRequests/u)
+    expect(() => resolveConfig({ queueTimeoutMs: 0 })).toThrow(/queueTimeoutMs/u)
+    expect(() => resolveConfig({ queueTimeoutMs: -1 })).toThrow(/queueTimeoutMs/u)
+    expect(() => resolveConfig({ queueTimeoutMs: 1.5 })).toThrow(/queueTimeoutMs/u)
   })
 
   it('rejects a temperature outside [0, 2]', () => {
@@ -83,6 +103,10 @@ describe('resolveConfig', () => {
       providerId: 'openai:lmstudio',
       baseURL: 'http://127.0.0.1:1234/v1',
       apiKey: '',
+      requestTimeoutMs: 30_000,
+      compactionTimeoutMs: 1_800_000,
+      maxConcurrentRequests: 2,
+      queueTimeoutMs: 30_000,
     })
     expect(backend.models[0]).toEqual({ name: 'qwen', model: 'qwen2.5-7b' })
   })

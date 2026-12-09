@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.28 (released 2026-11-18).
+> npm package: dsh-local-ai@0.2.34 (released 2026-12-09).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
@@ -9,7 +9,7 @@
 
 # dsh-local-ai
 
-Current version `0.2.31`.
+Current version `0.2.34`.
 
 **Hook Ollama into DeepSeek Harness so local models become a routable first-class provider — requests go local by rule and fall back to the cloud when they fail.**
 
@@ -189,6 +189,9 @@ Most-used keys:
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | Ollama HTTP API base URL; `/api/*` paths are appended |
 | `requestTimeoutMs` | `30000` | Per-request HTTP timeout (milliseconds) |
+| `compactionTimeoutMs` | `1800000` | Idle timeout (ms) for `purpose: compaction` requests; independent of `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | Maximum concurrent streams per local provider; excess requests queue (compaction first) |
+| `queueTimeoutMs` | `30000` | Maximum queue wait (ms) for a local-provider slot before falling back to the cloud |
 | `defaultContextWindow` | `8192` | Context capacity used when a model has no exact value |
 | `maxTokens` | `4096` | Per-request output cap used when a model has no exact value |
 | `vision` | `true` | Declare and serialize image support when the model reports vision; `false` keeps the route text-only |
@@ -197,12 +200,15 @@ Most-used keys:
 | `route` | `[]` | Local-model routing rules (first match wins) |
 
 <details>
-<summary>Full configuration table (27 keys)</summary>
+<summary>Full configuration table (30 keys)</summary>
 
 | Key | Default | Meaning |
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | Ollama HTTP API base URL; `/api/*` paths are appended |
 | `requestTimeoutMs` | `30000` | Per-request HTTP timeout (milliseconds) |
+| `compactionTimeoutMs` | `1800000` | Idle timeout (ms) for `purpose: compaction` requests; independent of `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | Maximum concurrent streams per local provider; excess requests queue (compaction first) |
+| `queueTimeoutMs` | `30000` | Maximum queue wait (ms) for a local-provider slot before falling back to the cloud |
 | `graceMs` | `15000` | Subprocess terminate grace for the health-check CLI probe |
 | `defaultContextWindow` | `8192` | Context capacity used when a model has no exact value |
 | `maxTokens` | `4096` | Per-request output cap used when a model has no exact value |

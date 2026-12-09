@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.28 (released 2026-11-18).
+> npm package: dsh-local-ai@0.2.34 (released 2026-12-09).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
@@ -189,6 +189,9 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | Ollama HTTP API का आधार URL; `/api/*` पथ जोड़े जाते हैं |
 | `requestTimeoutMs` | `30000` | प्रति-अनुरोध HTTP टाइमआउट (मिलीसेकंड) |
+| `compactionTimeoutMs` | `1800000` | संपीड़न अनुरोधों के लिए निष्क्रिय टाइमआउट (मिलीसेकंड), `requestTimeoutMs` से स्वतंत्र |
+| `maxConcurrentRequests` | `2` | प्रति स्थानीय provider अधिकतम समवर्ती स्ट्रीम; अतिरिक्त अनुरोध कतार में (compaction पहले) |
+| `queueTimeoutMs` | `30000` | स्थानीय स्लॉट के लिए अधिकतम कतार प्रतीक्षा (मिलीसेकंड), फिर बादल पर फ़ॉलबैक |
 | `defaultContextWindow` | `8192` | जब मॉडल का सटीक मान न हो तो कॉन्टेक्स्ट क्षमता |
 | `maxTokens` | `4096` | जब मॉडल का सटीक मान न हो तो प्रति-अनुरोध आउटपुट सीमा |
 | `vision` | `true` | मॉडल के vision बताने पर इमेज समर्थन घोषित और सीरियल करें; `false` रूट को केवल-टेक्स्ट रखता है |
@@ -197,12 +200,15 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 | `route` | `[]` | स्थानीय मॉडल राउटिंग नियम (पहला मेल जीतता है) |
 
 <details>
-<summary>पूर्ण कॉन्फ़िगरेशन तालिका (27 कुंजियाँ)</summary>
+<summary>पूर्ण कॉन्फ़िगरेशन तालिका (30 कुंजियाँ)</summary>
 
 | कुंजी | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | Ollama HTTP API का आधार URL; `/api/*` पथ जोड़े जाते हैं |
 | `requestTimeoutMs` | `30000` | प्रति-अनुरोध HTTP टाइमआउट (मिलीसेकंड) |
+| `compactionTimeoutMs` | `1800000` | संपीड़न अनुरोधों के लिए निष्क्रिय टाइमआउट (मिलीसेकंड), `requestTimeoutMs` से स्वतंत्र |
+| `maxConcurrentRequests` | `2` | प्रति स्थानीय provider अधिकतम समवर्ती स्ट्रीम; अतिरिक्त अनुरोध कतार में (compaction पहले) |
+| `queueTimeoutMs` | `30000` | स्थानीय स्लॉट के लिए अधिकतम कतार प्रतीक्षा (मिलीसेकंड), फिर बादल पर फ़ॉलबैक |
 | `graceMs` | `15000` | हेल्थ-चेक CLI जाँच के लिए सबप्रोसेस समाप्ति की छूट |
 | `defaultContextWindow` | `8192` | जब मॉडल का सटीक मान न हो तो कॉन्टेक्स्ट क्षमता |
 | `maxTokens` | `4096` | जब मॉडल का सटीक मान न हो तो प्रति-अनुरोध आउटपुट सीमा |

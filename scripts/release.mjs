@@ -7,8 +7,9 @@
  * Steps, in order:
  *   1. Validate <version> (semver x.y.z, no leading `v`) and require a clean
  *      working tree.
- *   2. Write the version into package.json and src/version.ts, and stamp the
- *      `## [Unreleased]` CHANGELOG section into `## [<version>] - <UTC date>`.
+ *   2. Write the version into package.json and src/version.ts, stamp the
+ *      `## [Unreleased]` CHANGELOG section into `## [<version>] - <UTC date>`,
+ *      and regenerate every README version line from those two files.
  *   3. Run the full gate (typecheck, typecheck:ci, test, build,
  *      verify:self-contained, verify:artifacts, readme-sync) against the
  *      bumped version — the version-consistency tripwire (test/version.spec.ts)
@@ -20,7 +21,7 @@
  * `release` workflow (release.yml) then re-runs the gate, publishes to npm
  * with provenance, and creates the GitHub Release from the CHANGELOG section.
  *
- * On gate failure the three written files are reverted, so the tree stays clean.
+ * On gate failure every written file is reverted, so the tree stays clean.
  *
  * @module dsh-local-ai/scripts/release
  */
@@ -94,6 +95,10 @@ const date = new Date().toISOString().slice(0, 10)
 changelog = changelog.replace(unreleased, `## [${version}] - ${date}`)
 writeFileSync(changelogPath, changelog)
 
+// Keep the five README version banners/sentences generated from the two files
+// above; the 0.2.28 release proved a hand-kept copy drifts immediately.
+run('node', ['scripts/sync-readme-version.mjs'])
+
 // 3. Full gate against the bumped version; revert on failure.
 try {
   if (!skipGate) {
@@ -110,12 +115,12 @@ try {
 } catch (error) {
   console.error(`gate failed: ${error instanceof Error ? error.message : String(error)}`)
   console.error('reverting the version bump and changelog stamp')
-  git('checkout', '--', 'package.json', 'CHANGELOG.md', 'src/version.ts')
+  git('checkout', '--', 'package.json', 'CHANGELOG.md', 'src/version.ts', 'README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md')
   process.exit(1)
 }
 
 // 4. Commit and tag.
-git('add', 'package.json', 'CHANGELOG.md', 'src/version.ts')
+git('add', 'package.json', 'CHANGELOG.md', 'src/version.ts', 'README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md')
 git('commit', '-m', `chore(release): ${version}`)
 git('tag', '-a', `v${version}`, '-m', `dsh-local-ai v${version}`)
 

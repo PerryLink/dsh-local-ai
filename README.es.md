@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.28 (released 2026-11-18).
+> npm package: dsh-local-ai@0.2.34 (released 2026-12-09).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
@@ -189,6 +189,9 @@ Claves más usadas:
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | URL base de la API HTTP de Ollama; se añaden las rutas `/api/*` |
 | `requestTimeoutMs` | `30000` | Tiempo de espera HTTP por petición (milisegundos) |
+| `compactionTimeoutMs` | `1800000` | Tiempo de espera inactivo (ms) para peticiones de compactación; independiente de `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | Máximo de flujos simultáneos por proveedor local; las peticiones sobrantes hacen cola (compactación primero) |
+| `queueTimeoutMs` | `30000` | Espera máxima en cola (ms) por una ranura local antes de volver a la nube |
 | `defaultContextWindow` | `8192` | Capacidad de contexto cuando un modelo no tiene un valor exacto |
 | `maxTokens` | `4096` | Límite de salida por petición cuando un modelo no tiene un valor exacto |
 | `vision` | `true` | Declara y serializa el soporte de imágenes cuando el modelo informa vision; `false` mantiene la ruta solo de texto |
@@ -197,12 +200,15 @@ Claves más usadas:
 | `route` | `[]` | Reglas de enrutado a modelos locales (gana la primera coincidencia) |
 
 <details>
-<summary>Tabla de configuración completa (27 claves)</summary>
+<summary>Tabla de configuración completa (30 claves)</summary>
 
 | Clave | Valor por defecto | Significado |
 |---|---|---|
 | `baseURL` | `http://127.0.0.1:11434` | URL base de la API HTTP de Ollama; se añaden las rutas `/api/*` |
 | `requestTimeoutMs` | `30000` | Tiempo de espera HTTP por petición (milisegundos) |
+| `compactionTimeoutMs` | `1800000` | Tiempo de espera inactivo (ms) para peticiones de compactación; independiente de `requestTimeoutMs` |
+| `maxConcurrentRequests` | `2` | Máximo de flujos simultáneos por proveedor local; las peticiones sobrantes hacen cola (compactación primero) |
+| `queueTimeoutMs` | `30000` | Espera máxima en cola (ms) por una ranura local antes de volver a la nube |
 | `graceMs` | `15000` | Margen de terminación del subproceso para la sonda CLI de salud |
 | `defaultContextWindow` | `8192` | Capacidad de contexto cuando un modelo no tiene un valor exacto |
 | `maxTokens` | `4096` | Límite de salida por petición cuando un modelo no tiene un valor exacto |

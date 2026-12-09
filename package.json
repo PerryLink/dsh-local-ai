@@ -74,7 +74,8 @@
         "0.1.7-alpha.2",
         "0.1.7-rc.1",
         "0.2.0-rc.2",
-        "0.2.1-alpha.1"
+        "0.2.1-alpha.1",
+        "0.2.3-alpha.4"
       ]
     },
     "capability": {
@@ -168,6 +169,7 @@
     "check:lockfile": "node scripts/check-lockfile-drift.mjs",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
     "verify:readme-sync": "node scripts/check-readme-sync.mjs",
+    "sync:readme-version": "node scripts/sync-readme-version.mjs",
     "pack:check": "node scripts/prepare.mjs && pnpm pack"
   },
   "license": "Apache-2.0",
