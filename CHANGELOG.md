@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.35] - 2026-12-09
+
+### Fixed
+
+- Isolate the compaction timeout from `requestTimeoutMs`, add a local-provider concurrency gate (2 by default) with a compaction-priority queue, and fall back to the cloud on queue timeout (#30).
+- Single-source the README version stamps from `package.json` and check them in CI.
+
 ## [0.2.34] - 2026-12-09
 
 ### Changed
