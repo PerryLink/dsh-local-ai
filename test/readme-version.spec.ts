@@ -6,13 +6,14 @@
  */
 
 import { resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const repositoryRoot = resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
-const modulePath = pathToFileURL(resolve(repositoryRoot, 'scripts', 'readme-version.mjs')).href
-
-const readmeVersion = await import(modulePath) as {
+// A relative specifier lets Vite resolve the script with the platform's own
+// path rules; a `file://` URL built with pathToFileURL breaks under the
+// Windows + v8-coverage matrix ("Invalid or unexpected token").
+const readmeVersion = await import('../scripts/readme-version.mjs') as {
   README_FILES: string[]
   readPackageVersion: () => string
   readReleaseDate: (version: string) => string | undefined
