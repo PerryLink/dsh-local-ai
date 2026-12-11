@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Shared helpers for the README version lines. The package version is the
  * single source of truth: every README repeats it in the npm banner, and the
