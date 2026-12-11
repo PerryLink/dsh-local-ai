@@ -10,10 +10,13 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const repositoryRoot = resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
-// A relative specifier lets Vite resolve the script with the platform's own
-// path rules; a `file://` URL built with pathToFileURL breaks under the
-// Windows + v8-coverage matrix ("Invalid or unexpected token").
-const readmeVersion = await import('../scripts/readme-version.mjs') as {
+// The URL is built by the platform (a valid file URL on Windows too) and the
+// vite-ignore marker keeps the transform out of the dynamic import: letting
+// Vite rewrite a file URL produced "Invalid or unexpected token" under the
+// Windows + v8-coverage matrix.
+const readmeVersion = await import(
+  /* @vite-ignore */ new URL('../scripts/readme-version.mjs', import.meta.url).href
+) as {
   README_FILES: string[]
   readPackageVersion: () => string
   readReleaseDate: (version: string) => string | undefined
