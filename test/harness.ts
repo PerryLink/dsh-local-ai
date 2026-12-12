@@ -9,6 +9,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@deepseek-ai/dsh-llm'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
@@ -23,6 +24,9 @@ import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
 export async function mountServices(): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
+  // 0.3.0: SessionProjectionRegistry injects `sessionData`, and SystemPrompt/
+  // ToolRuntime inject the registry/prompt, so the provider must load first.
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
