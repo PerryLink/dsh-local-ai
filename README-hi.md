@@ -49,9 +49,9 @@ dsh plugin --profile <name> add dsh-local-ai
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-light.svg" width="100%" alt="dsh-local-ai संरचना: llm/stream वॉटरफ़ॉल provider, purpose और संदेश पाठ पढ़ता है; route[] पहले मिलान पर ollama या openai:&lt;name&gt; लेन में शाखित होता है; दोनों लेन एक StreamChunk में मिलती हैं; पहले दृश्य delta से पहले की विफलता routeLocal गार्ड से cloud लौटती है; पाँच टूल और /ollama अलग प्रबंधन चैनल पर चलते हैं">
 </picture>
 
-![dsh-local-ai का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
+![dsh-local-ai का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

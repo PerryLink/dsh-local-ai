@@ -9,7 +9,7 @@
 
 # dsh-local-ai
 
-Current version `0.2.38`.
+Current version `0.2.39`.
 
 **Hook Ollama into DeepSeek Harness so local models become a routable first-class provider — requests go local by rule and fall back to the cloud when they fail.**
 
@@ -133,9 +133,9 @@ health ──▶ /api/version (API) + ollama list (process)
 
 ### Examples
 
-![dsh-local-ai: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
+![dsh-local-ai: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
