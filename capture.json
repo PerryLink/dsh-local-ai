@@ -14,5 +14,47 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright. Because these repositories ship no samples/quickstart, the fixture input is a constructed minimal legal input flagged input_constructed: true.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-local-ai-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:18:33.400Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-local-ai-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/toolview-local-ai-20261213/session.v4.jsonl",
+      "tool": "ollama_list",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/spec-dsh-local-ai.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-x/scripts/capture-real-x.mjs <token-url-file> toolview-local-ai-20261213 ollama_list docs/assets/dsh-local-ai-tool-card-2026-12-13.png facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"ollama_list\"]",
+        "card_state_ok": "[data-tool=\"ollama_list\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"ollama_list\"] [data-disclosure-row]"
+      },
+      "input_note": "The input is empty/single-name documented arguments; the Ollama HTTP edge is a scripted local stub (no daemon on the capture host).",
+      "assertions": [
+        "the fixture session declares 3 real tool calls (ollama_list → ollama_show → ollama_health); the capture expands the [data-tool=\"ollama_list\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"ollama_list\" and its empty input object",
+        "output is the tool's real render() text: \"3 local model(s), 6.6 GB on disk\" + \"- llama3.2:3b (3.2B Q4_K_M) — 2.0 GB [running]\" + \"running: llama3.2:3b\"",
+        "the same fixture session contains the real ollama_show (\"llama3.2:3b — 3.2B Q4_K_M, context 131072, llama, gguf\") and ollama_health (\"API: ok (v0.5.1)\", \"process: not detected\") outputs",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "7289d4be20b93ba76b5898524411bd6e850cb2e8b15a45ec7063405f36af0a82",
+      "image_bytes": 100549,
+      "version": "0.2.40",
+      "alt": "dsh-local-ai real tool-result card: the ollama_list call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ollama_list tool result from a fixture session built with the plugin's real output — 3 local models totalling 6.6 GB on disk with llama3.2:3b running; the same turn made real ollama_show (3.2B / Q4_K_M / context 131072) and ollama_health (API ok v0.5.1, process not detected) calls. The Ollama HTTP edge is a scripted local stub (no daemon on the capture host); the tool code and render() are the plugin's own. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-local-ai-tool-card-2026-12-13.png"
 }

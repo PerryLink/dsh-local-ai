@@ -1,15 +1,14 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.37 (released 2026-12-12).
+> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-light.webp" width="100%" alt="dsh-local-ai: plugin name and value lines at left; at right a provider patch panel — ollama over /api/chat NDJSON, openai:&lt;name&gt; over /v1/chat/completions SSE, cloud as the dashed fallback rail — with the failure boundary below: next() fallback before the first visible delta, IMAGE_OFFLOAD_REQUIRED rethrown">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai real tool-result card: the ollama_list call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>Real tool-result card: `ollama_list` lists 3 local models on the machine (6.6 GB on disk, `llama3.2:3b` running); the same turn also made real `ollama_show` (3.2B / Q4_K_M / context 131072) and `ollama_health` (API ok v0.5.1; process not detected) calls.</sub>
 
 # dsh-local-ai
 
-Current version `0.2.39`.
+Current version `0.2.40`.
 
 **Hook Ollama into DeepSeek Harness so local models become a routable first-class provider — requests go local by rule and fall back to the cloud when they fail.**
 
@@ -132,6 +131,8 @@ health ──▶ /api/version (API) + ollama list (process)
 **Consumes** the public host services `ctx.llm` (`registerAdapter`), `ctx.tools`, `ctx.subprocess` (CLI probe), and `ctx.commands`. It registers no `llm/stream` short-circuit by default — the routing listener passes through (`next()`) unless a rule matches.
 
 ### Examples
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-local-ai-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so the input is the smallest legal input constructed from the tool schema and README and the spec flags it `input_constructed: true`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 ![dsh-local-ai: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 

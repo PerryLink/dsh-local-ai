@@ -1,13 +1,14 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.37 (released 2026-12-12).
+> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-light.webp" width="100%" alt="dsh-local-ai: बाईं ओर नाम और मूल्य-पंक्तियाँ; दाईं ओर प्रोवाइडर पैच पैनल — ollama /api/chat NDJSON से, openai:&lt;name&gt; /v1/chat/completions SSE से, और cloud बिंदुदार फ़ॉलबैक रेल — नीचे विफलता-सीमा: पहले दृश्य delta से पहले next() फ़ॉलबैक, IMAGE_OFFLOAD_REQUIRED फिर से थ्रो">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में ollama_list कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक टूल-परिणाम कार्ड: `ollama_list` मशीन के 3 स्थानीय मॉडल दिखाता है (डिस्क पर 6.6 GB, `llama3.2:3b` चल रहा है); उसी टर्न में वास्तविक `ollama_show` (3.2B / Q4_K_M / context 131072) और `ollama_health` (API ok v0.5.1; प्रक्रिया नहीं मिली) कॉल भी हुए।</sub>
 
 # dsh-local-ai
+
+वर्तमान संस्करण `0.2.40`।
 
 **Ollama को DeepSeek Harness से जोड़ें और स्थानीय मॉडलों को राउट करने योग्य प्रथम-श्रेणी प्रदाता बनाएँ — अनुरोध नियम के अनुसार स्थानीय जाते हैं और विफल होने पर बादल पर लौट आते हैं।**
 
@@ -48,6 +49,8 @@ dsh plugin --profile <name> add dsh-local-ai
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-light.svg" width="100%" alt="dsh-local-ai संरचना: llm/stream वॉटरफ़ॉल provider, purpose और संदेश पाठ पढ़ता है; route[] पहले मिलान पर ollama या openai:&lt;name&gt; लेन में शाखित होता है; दोनों लेन एक StreamChunk में मिलती हैं; पहले दृश्य delta से पहले की विफलता routeLocal गार्ड से cloud लौटती है; पाँच टूल और /ollama अलग प्रबंधन चैनल पर चलते हैं">
 </picture>
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-local-ai-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए इनपुट टूल स्कीमा और README से बनाया गया न्यूनतम वैध इनपुट है और spec में `input_constructed: true` के रूप में चिह्नित है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 ![dsh-local-ai का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 

@@ -1,13 +1,14 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.37 (released 2026-12-12).
+> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-en-light.webp" width="100%" alt="dsh-local-ai: el nombre y las frases de valor a la izquierda; a la derecha un panel de proveedores — ollama por /api/chat NDJSON, openai:&lt;name&gt; por /v1/chat/completions SSE y cloud como raíl de respaldo discontinuo — con el límite de fallos debajo: next() antes del primer delta visible, IMAGE_OFFLOAD_REQUIRED relanzado">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-local-ai: la llamada ollama_list expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+
+<sub>Tarjeta real del resultado de la herramienta: `ollama_list` lista 3 modelos locales de la máquina (6.6 GB en disco, `llama3.2:3b` en ejecución); en el mismo turno también se hicieron llamadas reales a `ollama_show` (3.2B / Q4_K_M / context 131072) y `ollama_health` (API ok v0.5.1; proceso no detectado).</sub>
 
 # dsh-local-ai
+
+Versión actual `0.2.40`.
 
 **Conecta Ollama a DeepSeek Harness y convierte los modelos locales en un proveedor de primera clase enrutable: las peticiones van a local según reglas y vuelven a la nube si fallan.**
 
@@ -48,6 +49,8 @@ dsh plugin --profile <name> add dsh-local-ai
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-flow-v5-light.svg" width="100%" alt="dsh-local-ai estructura: la cascada llm/stream lee provider, purpose y el texto de los mensajes; route[] se bifurca en el primer acierto hacia la vía ollama u openai:&lt;name&gt;; ambas vías confluyen en un solo StreamChunk; un fallo antes del primer delta visible vuelve a cloud por el guardián routeLocal; las cinco herramientas y /ollama van por un canal de gestión aparte">
 </picture>
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-local-ai-tool-card-2026-12-13.png`: la salida real de la herramienta se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; este repositorio no incluye `samples/quickstart`, así que la entrada es la entrada legal mínima construida a partir del esquema de la herramienta y el README, marcada `input_constructed: true` en el spec; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 ![dsh-local-ai: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 

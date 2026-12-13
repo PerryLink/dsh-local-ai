@@ -1,15 +1,14 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.37 (released 2026-12-12).
+> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-hero-zh-light.webp" width="100%" alt="dsh-local-ai 配图：左列是插件名与两行价值句；右侧是 provider 补丁面板，三条轨是 ollama（/api/chat NDJSON）、openai:&lt;name&gt;（/v1/chat/completions SSE）与虚线的 cloud 兜底轨，下方是失败边界：首个可见 delta 前回退 next()，IMAGE_OFFLOAD_REQUIRED 抛回">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai 真实工具结果卡片：DeepSeek Harness Web UI 中 ollama_list 工具调用展开后的输入参数与真实输出">
+
+<sub>真实工具结果卡片：`ollama_list` 列出本机 3 个本地模型（6.6 GB，`llama3.2:3b` 正在运行）；同一轮还真实调用了 `ollama_show`（3.2B / Q4_K_M / context 131072）与 `ollama_health`（API ok v0.5.1；进程未探测到）。</sub>
 
 # dsh-local-ai
 
-当前版本 `0.2.39`。
+当前版本 `0.2.40`。
 
 **把 Ollama 接进 DeepSeek Harness，让本地模型成为可路由的一等提供方——请求按规则走本地，失败自动回退云端。**
 
@@ -41,6 +40,8 @@ dsh plugin --profile <name> add dsh-local-ai
 <sub>社区插件，与 DeepSeek 官方无关。唯一仓库：<https://github.com/PerryLink/dsh-local-ai>（Gitee 为镜像）。</sub>
 
 ## 它是什么
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-local-ai-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主编校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入是按工具 schema/README 构造的最小合法输入，spec 中标注 `input_constructed: true`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 ![dsh-local-ai 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-demo.gif)
 
