@@ -115,12 +115,12 @@ try {
 } catch (error) {
   console.error(`gate failed: ${error instanceof Error ? error.message : String(error)}`)
   console.error('reverting the version bump and changelog stamp')
-  git('checkout', '--', 'package.json', 'CHANGELOG.md', 'src/version.ts', 'README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md')
+  git('checkout', '--', 'package.json', 'CHANGELOG.md', 'src/version.ts', 'README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md')
   process.exit(1)
 }
 
 // 4. Commit and tag.
-git('add', 'package.json', 'CHANGELOG.md', 'src/version.ts', 'README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md')
+git('add', 'package.json', 'CHANGELOG.md', 'src/version.ts', 'README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md')
 git('commit', '-m', `chore(release): ${version}`)
 git('tag', '-a', `v${version}`, '-m', `dsh-local-ai v${version}`)
 

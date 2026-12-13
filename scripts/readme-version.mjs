@@ -18,10 +18,10 @@ import { fileURLToPath } from 'node:url'
 export const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 
 /** Every localized README that must carry the npm banner. */
-export const README_FILES = ['README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md']
+export const README_FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 
 /** Files that also carry a localized "current version" sentence. */
-export const CURRENT_VERSION_FILES = new Set(['README.md', 'README.en.md'])
+export const CURRENT_VERSION_FILES = new Set(['README.md', 'README-en.md'])
 
 /** `> npm package: dsh-local-ai@<version> (released <YYYY-MM-DD>).` */
 export const NPM_BANNER = /^(> npm package: dsh-local-ai@)(\d+\.\d+\.\d+)( \(released )(\d{4}-\d{2}-\d{2})(\)\.)$/mu

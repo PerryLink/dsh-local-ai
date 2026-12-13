@@ -12,10 +12,10 @@ import { readPackageVersion, readReleaseDate, readmeVersionFailures } from './re
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const LANGUAGES = [
   ['README.md', 'zh'],
-  ['README.en.md', 'en'],
-  ['README.es.md', 'es'],
-  ['README.pt.md', 'pt'],
-  ['README.hi.md', 'hi'],
+  ['README-en.md', 'en'],
+  ['README-es.md', 'es'],
+  ['README-pt.md', 'pt'],
+  ['README-hi.md', 'hi'],
 ]
 
 const headingsOf = (text) => text.split(/\r?\n/u)
