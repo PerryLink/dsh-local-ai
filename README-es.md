@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
+> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-local-ai: la llamada ollama_list expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
 
@@ -8,7 +8,7 @@
 
 # dsh-local-ai
 
-Versión actual `0.2.40`.
+Versión actual `0.2.41`.
 
 **Conecta Ollama a DeepSeek Harness y convierte los modelos locales en un proveedor de primera clase enrutable: las peticiones van a local según reglas y vuelven a la nube si fallan.**
 
@@ -21,7 +21,7 @@ Un plugin headless puramente host-side: descubre, descarga, elimina e inspeccion
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-local-ai/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-local-ai/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -104,7 +104,7 @@ Todos los plugins de PerryLink pueden explorarse en el mercado integrado de DSH 
 
 ## Capacidades clave
 
-`dsh-v0.2.2-rc.4`（2026-11-18）；`dsh-local-ai` convierte Ollama en un proveedor local de primera clase en DeepSeek Harness:
+`dsh-local-ai` convierte Ollama en un proveedor local de primera clase en DeepSeek Harness:
 
 - **Descubrimiento y gestión** — `ollama_list` (modelos instalados, modelos en ejecución, uso de disco), `ollama_show` (tamaño de parámetros, cuantización, longitud de contexto), `ollama_pull` y `ollama_remove`.
 - **Comprobación de salud** — vitalidad del proceso (vía la CLI `ollama`) y respuesta de la API (vía `/api/version`), reportadas como dos señales independientes.
@@ -198,7 +198,7 @@ Claves más usadas:
 | `defaultContextWindow` | `8192` | Capacidad de contexto cuando un modelo no tiene un valor exacto |
 | `maxTokens` | `4096` | Límite de salida por petición cuando un modelo no tiene un valor exacto |
 | `vision` | `true` | Declara y serializa el soporte de imágenes cuando el modelo informa vision; `false` mantiene la ruta solo de texto |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Mapeos nombre visible en Harness → modelo de Ollama |
+| `models` | `[]` | Mapeos nombre visible en Harness → modelo de Ollama |
 | `backends` | `[]` | Backends locales compatibles con OpenAI (LM Studio / vLLM / llama.cpp) |
 | `route` | `[]` | Reglas de enrutado a modelos locales (gana la primera coincidencia) |
 
@@ -218,8 +218,9 @@ Claves más usadas:
 | `temperature` | *(none)* | Temperatura de muestreo por defecto (0..2); omitida usa la del proveedor |
 | `vision` | `true` | Declara y serializa el soporte de imágenes cuando el modelo informa vision; `false` mantiene la ruta solo de texto |
 | `visionCacheTtlMs` | `30000` | Milisegundos que se cachea una sonda de capacidades `/api/show` (`0` desactiva la caché; un pull o remove invalida ese modelo) |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Mapeos nombre visible en Harness → modelo de Ollama |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models[].name` | *(required)* | Nombre de modelo visible en Harness (`GenerateOptions.model`) |
+| `modelChangeApproval` | `true` | Exigir aprobación del host antes de que `ollama_pull`/`ollama_remove` modifiquen (aprobación ausente/rechazada falla cerrado; `false` es la desactivación explícita) |
+| `models` | `[]` | Mapeos nombre visible en Harness → modelo de Ollama |
+| `models[].name` | *(required)* | Nombre de modelo visible en Harness (`GenerateOptions.model`) |
 | `models[].model` | `= name` | Id del modelo de Ollama |
 | `models[].contextWindow` | *(none)* | Capacidad de contexto de ese modelo |
 | `models[].maxTokens` | *(none)* | Límite de salida de ese modelo |
@@ -228,7 +229,7 @@ Claves más usadas:
 | `backends[].name` | *(required)* | Nombre del backend; registra el id de proveedor `openai:<name>` |
 | `backends[].baseURL` | *(required)* | URL base del backend incluido `/v1`, p. ej. `http://127.0.0.1:1234/v1` |
 | `backends[].apiKey` | *(none)* | API key bearer opcional (la mayoría de servidores locales la dejan vacía) |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`backends[].models` | `[]` | Mapeos nombre visible → modelo del backend |
+| `backends[].models` | `[]` | Mapeos nombre visible → modelo del backend |
 | `backends[].maxTokens` | `4096` | Límite de salida de ese backend cuando no hay valor exacto |
 | `backends[].temperature` | *(none)* | Temperatura de muestreo de ese backend |
 | `route` | `[]` | Reglas de enrutado a modelos locales (gana la primera coincidencia) |
@@ -311,13 +312,13 @@ Sí, cuando el modelo informa la capacidad: un modelo cuyas capacidades de `/api
 
 ## Limitaciones conocidas
 
-- **npm 0.2.0-rc.2** — desarrollado y probado contra `@deepseek-ai/dsh@0.2.0-rc.2`; se espera que baselines más nuevos del harness funcionen, pero los verifica el workflow de compatibilidad mensual.
+- **npm 0.3.0-rc.1** — desarrollado y probado contra `@deepseek-ai/dsh@0.3.0-rc.1`; se espera que baselines más nuevos del harness funcionen, pero los verifica el workflow de compatibilidad mensual.
 - **Visión cuando el modelo la informa** — los modelos cuyas capacidades de `/api/show` incluyen `vision` declaran `inputModalities: ["text","image"]` y llevan cargas de imagen base64 en los mensajes de usuario (se desactiva con `vision: false`); los modelos solo de texto siguen rechazando contenido de imagen (`UNSUPPORTED_CONTENT`).
 - **Respaldo a mitad de flujo** — una vez que una ruta local ha empezado a producir contenido, un fallo posterior se reenvía (no se retira); solo un fallo antes del primer token vuelve a la nube.
 
 ## Interoperabilidad con otros plugins DSH
 
-Verificado contra **DSH `0.2.0-rc.2`** (el runtime para el que se publica este README) y el conjunto de plugins de muchas estrellas sondeado el 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.1`** (el runtime para el que se publica este README) y el conjunto de plugins de muchas estrellas sondeado el 2026-10-05.
 
 Este plugin **no interfiere** con otros plugins, incluidos los de muchas estrellas ampliamente instalados:
 
@@ -338,7 +339,7 @@ Evidencia estática: `dsh-plugin-doctor` K10–K13 informan `pass` en todas las 
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (verificado el 2026-11-18: tres reglas de typecheck (instalado, CI, checkout) + 142 tests + puertas self-contained/artifacts; adaptada la unión de bloques de contenido de `0.1.7` — un resultado de herramienta es un mensaje de rol `tool` de primera clase, y un envoltorio `tool-result` anterior a `0.1.7` todavía se lee para registros antiguos). El rango de peers admite todas las líneas soportadas: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; los pins de dev/test son `0.2.0-rc.2`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`; `engines.dsh` es `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; los pins de dev/test son `0.3.0-rc.1`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Backend | [Ollama](https://ollama.com) (API HTTP local + sonda CLI) |
 | Modelo | Ruta solo de texto (`inputModalities: ['text']`); se admiten llamadas a herramientas y resultados de herramientas |
@@ -357,7 +358,7 @@ Evidencia estática: `dsh-plugin-doctor` K10–K13 informan `pass` en todas las 
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.2.0-rc.2 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
+> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai 真实工具结果卡片：DeepSeek Harness Web UI 中 ollama_list 工具调用展开后的输入参数与真实输出">
 
@@ -8,7 +8,7 @@
 
 # dsh-local-ai
 
-当前版本 `0.2.40`。
+当前版本 `0.2.41`。
 
 **把 Ollama 接进 DeepSeek Harness，让本地模型成为可路由的一等提供方——请求按规则走本地，失败自动回退云端。**
 
@@ -19,7 +19,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-local-ai/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-local-ai/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -102,7 +102,7 @@ README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-local-ai-
 
 ## 核心能力
 
-`dsh-v0.2.2-rc.4`（2026-11-18）；`dsh-local-ai` 让 Ollama 成为 DeepSeek Harness 的一等本地模型提供方：
+`dsh-local-ai` 让 Ollama 成为 DeepSeek Harness 的一等本地模型提供方：
 
 - **发现与管理** —— `ollama_list`（已安装模型、运行中模型、磁盘占用）、`ollama_show`（参数尺寸、量化、上下文长度）、`ollama_pull`、`ollama_remove`。
 - **健康检查** —— 进程存活（经 `ollama` CLI）与 API 响应（经 `/api/version`），作为两个独立信号报告。
@@ -196,7 +196,7 @@ health ──▶ /api/version（API）+ ollama list（进程）
 | `defaultContextWindow` | `8192` | 模型无精确值时的上下文容量 |
 | `maxTokens` | `4096` | 模型无精确值时的单请求输出上限 |
 | `vision` | `true` | 模型报告 vision 能力时声明并序列化图片支持；`false` 保持纯文本路由 |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Harness 可见名 → Ollama 模型映射 |
+| `models` | `[]` | Harness 可见名 → Ollama 模型映射 |
 | `backends` | `[]` | OpenAI 兼容的本地后端（LM Studio / vLLM / llama.cpp） |
 | `route` | `[]` | 本地模型路由规则（首个命中生效） |
 
@@ -216,8 +216,9 @@ health ──▶ /api/version（API）+ ollama list（进程）
 | `temperature` | *(none)* | 默认采样温度（0..2）；省略则用提供方默认值 |
 | `vision` | `true` | 模型报告 vision 能力时声明并序列化图片支持；`false` 保持纯文本路由 |
 | `visionCacheTtlMs` | `30000` | `/api/show` 能力探测的缓存毫秒数（`0` 关闭缓存；pull/remove 会使该模型失效） |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Harness 可见名 → Ollama 模型映射 |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models[].name` | *(required)* | Harness 可见模型名（`GenerateOptions.model`） |
+| `modelChangeApproval` | `true` | `ollama_pull`/`ollama_remove` 写入前是否需要宿主审批（审批缺失或非 allowed-once 即 fail-closed；`false` 为显式关闭） |
+| `models` | `[]` | Harness 可见名 → Ollama 模型映射 |
+| `models[].name` | *(required)* | Harness 可见模型名（`GenerateOptions.model`） |
 | `models[].model` | `= name` | Ollama 模型 id |
 | `models[].contextWindow` | *(none)* | 该模型的上下文容量 |
 | `models[].maxTokens` | *(none)* | 该模型的输出上限 |
@@ -226,7 +227,7 @@ health ──▶ /api/version（API）+ ollama list（进程）
 | `backends[].name` | *(required)* | 后端名；注册为 provider id `openai:<name>` |
 | `backends[].baseURL` | *(required)* | 后端 base URL（含 `/v1`），如 `http://127.0.0.1:1234/v1` |
 | `backends[].apiKey` | *(none)* | 可选 bearer API key（多数本地服务器留空） |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`backends[].models` | `[]` | Harness 可见名 → 后端模型映射 |
+| `backends[].models` | `[]` | Harness 可见名 → 后端模型映射 |
 | `backends[].maxTokens` | `4096` | 该后端无精确值时的输出上限 |
 | `backends[].temperature` | *(none)* | 该后端的采样温度 |
 | `route` | `[]` | 本地模型路由规则（首个命中生效） |
@@ -309,13 +310,14 @@ profile patch 覆盖示例：
 
 ## 已知限制
 
-- **npm 0.2.0-rc.2** —— 针对 `@deepseek-ai/dsh@0.2.0-rc.2` 开发与测试；更新版本的 harness 基线预期可用，但由每月 compat workflow 验证。
+- **本地模型的 pull/remove 默认需要宿主审批。** `ollama_pull` 与 `ollama_remove` 在执行前调用宿主 `approval` seam；审批服务不可用或未返回 `allowed-once` 时 fail-closed 拒绝写入。只有显式配置 `modelChangeApproval: false` 才关闭该审批（不建议）。仍可通过宿主工具策略进一步限制/禁用这两个工具。
+- **npm 0.3.0-rc.1** —— 针对 `@deepseek-ai/dsh@0.3.0-rc.1` 开发与测试；更新版本的 harness 基线预期可用，但由每月 compat workflow 验证。
 - **模型声明 vision 时启用视觉** —— `/api/show` capabilities 含 `vision` 的模型声明 `inputModalities: ["text","image"]`，并在用户消息上携带 base64 图片载荷（可用 `vision: false` 退出）；纯文本模型仍拒绝图片内容（`UNSUPPORTED_CONTENT`）。
 - **中途失败不回退** —— 本地路由一旦开始产出内容，之后的失败会透传（无法撤回）；只有首个 token 前的失败才回退云端。
 
 ## 与其他 DSH 插件的互操作性
 
-已对照 **DSH `0.2.0-rc.2`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
+已对照 **DSH `0.3.0-rc.1`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
 
 本插件**不干扰**其他插件，包括广泛安装的高星插件：
 
@@ -336,7 +338,7 @@ profile patch 覆盖示例：
 
 | 项目 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4`（2026-11-18 核验：三把 typecheck 尺子（已装包、CI、checkout）+ 142 项测试 + self-contained/artifacts 门；已适配 `0.1.7` 的内容块联合 —— 工具结果现为一等 `tool` 角色消息，旧日志里的 `tool-result` 包裹块仍可读取）。peer 范围接纳全部受支持线：`>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`；dev/test 钉号 `0.2.0-rc.2`。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`；`engines.dsh` 为 `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`；dev/test 钉号 `0.3.0-rc.1`。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 后端 | [Ollama](https://ollama.com)（本地 HTTP API + CLI 探测） |
 | 模型 | 纯文本路由（`inputModalities: ['text']`）；支持工具调用与工具结果 |
@@ -355,7 +357,7 @@ profile patch 覆盖示例：
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.2.0-rc.2 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

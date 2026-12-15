@@ -82,6 +82,63 @@ describe('apply', () => {
     }
   })
 
+  it('requires host approval for ollama_pull and fails closed without an approval service', async () => {
+    const ctx = await mountServices()
+    const plugin = await loadPlugin()
+    const { calls } = installFetch()
+    await ctx.plugin(plugin as never, {} as never)
+    const batch = await ctx.tools.execute({
+      calls: [{ type: 'tool-call', id: CallId('pull-denied'), name: 'ollama_pull', arguments: '{"name":"llama3.2"}' }],
+      signal: new AbortController().signal,
+    })
+    const result = batch.results[0]?.result
+    expect(result?.isError).toBe(true)
+    expect(calls.some(call => call.url.endsWith('/api/pull'))).toBe(false)
+  })
+
+  it('asks the approval seam for ollama_remove and refuses a rejected outcome', async () => {
+    const ctx = await mountServices()
+    const plugin = await loadPlugin()
+    const { calls } = installFetch()
+    const request = vi.fn(async () => 'rejected')
+    ctx.provide('approval', { request } as never)
+    await ctx.plugin(plugin as never, {} as never)
+    const batch = await ctx.tools.execute({
+      calls: [{ type: 'tool-call', id: CallId('remove-rejected'), name: 'ollama_remove', arguments: '{"name":"llama3.2"}' }],
+      signal: new AbortController().signal,
+    })
+    const result = batch.results[0]?.result
+    expect(request).toHaveBeenCalledWith(expect.objectContaining({ toolName: 'ollama_remove', reason: expect.stringContaining('llama3.2') }))
+    expect(result?.isError).toBe(true)
+    expect(calls.some(call => call.url.endsWith('/api/delete'))).toBe(false)
+  })
+
+  it('allows mutation after an approval and supports the explicit modelChangeApproval: false opt-out', async () => {
+    const ctx = await mountServices()
+    const plugin = await loadPlugin()
+    const { calls } = installFetch()
+    const request = vi.fn(async () => 'allowed-once')
+    ctx.provide('approval', { request } as never)
+    await ctx.plugin(plugin as never, {} as never)
+    const batch = await ctx.tools.execute({
+      calls: [{ type: 'tool-call', id: CallId('pull-allowed'), name: 'ollama_pull', arguments: '{"name":"llama3.2"}' }],
+      signal: new AbortController().signal,
+    })
+    expect(request).toHaveBeenCalledOnce()
+    expect(batch.results[0]?.result?.isError).toBe(false)
+    expect(calls.some(call => call.url.endsWith('/api/pull'))).toBe(true)
+
+    const optOutCtx = await mountServices()
+    const optOutFetch = installFetch()
+    await optOutCtx.plugin(plugin as never, { modelChangeApproval: false } as never)
+    const optOutBatch = await optOutCtx.tools.execute({
+      calls: [{ type: 'tool-call', id: CallId('remove-optout'), name: 'ollama_remove', arguments: '{"name":"llama3.2"}' }],
+      signal: new AbortController().signal,
+    })
+    expect(optOutBatch.results[0]?.result?.isError).toBe(false)
+    expect(optOutFetch.calls.some(call => call.url.endsWith('/api/delete'))).toBe(true)
+  })
+
   it('routes a keyword-matched request to the local model', async () => {
     const ctx = await mountServices()
     const plugin = await loadPlugin()

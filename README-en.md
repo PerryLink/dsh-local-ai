@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
+> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai real tool-result card: the ollama_list call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
 
@@ -8,7 +8,7 @@
 
 # dsh-local-ai
 
-Current version `0.2.40`.
+Current version `0.2.41`.
 
 **Hook Ollama into DeepSeek Harness so local models become a routable first-class provider — requests go local by rule and fall back to the cloud when they fail.**
 
@@ -19,7 +19,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-local-ai/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-local-ai/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -96,7 +96,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ## Core capabilities
 
-`dsh-v0.2.2-rc.4`（2026-11-18）；`dsh-local-ai` makes Ollama a first-class local provider in DeepSeek Harness:
+`dsh-local-ai` makes Ollama a first-class local provider in DeepSeek Harness:
 
 - **Discovery & management** — `ollama_list` (installed models, running models, disk usage), `ollama_show` (parameter size, quantization, context length), `ollama_pull`, and `ollama_remove`.
 - **Health check** — process liveness (via the `ollama` CLI) and API responsiveness (via `/api/version`), reported as two independent signals.
@@ -196,7 +196,7 @@ Most-used keys:
 | `defaultContextWindow` | `8192` | Context capacity used when a model has no exact value |
 | `maxTokens` | `4096` | Per-request output cap used when a model has no exact value |
 | `vision` | `true` | Declare and serialize image support when the model reports vision; `false` keeps the route text-only |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Harness-visible → Ollama model mappings |
+| `models` | `[]` | Harness-visible → Ollama model mappings |
 | `backends` | `[]` | OpenAI-compatible local backends (LM Studio / vLLM / llama.cpp) |
 | `route` | `[]` | Local-model routing rules (first match wins) |
 
@@ -216,8 +216,9 @@ Most-used keys:
 | `temperature` | *(none)* | Default sampling temperature (0..2); omitted leaves the provider default |
 | `vision` | `true` | Declare and serialize image support when the model reports vision; `false` keeps the route text-only |
 | `visionCacheTtlMs` | `30000` | Milliseconds a `/api/show` capability probe stays cached (`0` disables caching; a pull or remove invalidates that model) |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Harness-visible → Ollama model mappings |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models[].name` | *(required)* | Harness-visible model name (`GenerateOptions.model`) |
+| `modelChangeApproval` | `true` | Require host approval before `ollama_pull`/`ollama_remove` mutate (missing/rejected approval fails closed; `false` is the explicit opt-out) |
+| `models` | `[]` | Harness-visible → Ollama model mappings |
+| `models[].name` | *(required)* | Harness-visible model name (`GenerateOptions.model`) |
 | `models[].model` | `= name` | Ollama model id |
 | `models[].contextWindow` | *(none)* | Per-model context capacity |
 | `models[].maxTokens` | *(none)* | Per-model output cap |
@@ -226,7 +227,7 @@ Most-used keys:
 | `backends[].name` | *(required)* | Backend name; registers provider id `openai:<name>` |
 | `backends[].baseURL` | *(required)* | Backend base URL including `/v1`, e.g. `http://127.0.0.1:1234/v1` |
 | `backends[].apiKey` | *(none)* | Optional bearer API key (most local servers leave it empty) |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`backends[].models` | `[]` | Harness-visible → backend model mappings |
+| `backends[].models` | `[]` | Harness-visible → backend model mappings |
 | `backends[].maxTokens` | `4096` | Per-backend output cap used when a model has no exact value |
 | `backends[].temperature` | *(none)* | Per-backend sampling temperature |
 | `route` | `[]` | Local-model routing rules (first match wins) |
@@ -309,13 +310,14 @@ Yes, when the model reports the capability: a model whose `/api/show` capabiliti
 
 ## Known limitations
 
-- **npm 0.2.0-rc.2** — developed and tested against `@deepseek-ai/dsh@0.2.0-rc.2`; newer harness baselines are expected to work but are verified by the monthly compat workflow.
+- **Local model pull/remove require host approval by default.** `ollama_pull` and `ollama_remove` ask the host `approval` seam before mutating; if the approval service is unavailable or the outcome is not `allowed-once`, the write fails closed. Only an explicit `modelChangeApproval: false` disables that gate (not recommended). Host tool policy can further restrict or disable the tools.
+- **npm 0.3.0-rc.1** — developed and tested against `@deepseek-ai/dsh@0.3.0-rc.1`; newer harness baselines are expected to work but are verified by the monthly compat workflow.
 - **Vision when the model reports it** — models whose `/api/show` capabilities include `vision` declare `inputModalities: ["text","image"]` and carry base64 image payloads on user messages (opt out with `vision: false`); text-only models still reject image content (`UNSUPPORTED_CONTENT`).
 - **Mid-stream fallback** — once a local route has started producing content, a later failure is forwarded (not retracted); only a failure before the first token falls back to the cloud.
 
 ## Interoperability with other DSH plugins
 
-Verified against **DSH `0.2.0-rc.2`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
+Verified against **DSH `0.3.0-rc.1`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
 
 This plugin **does not interfere** with other plugins, including the widely installed high-star ones:
 
@@ -336,7 +338,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (verified 2026-11-18: three typecheck rulers (installed, CI, checkout) + 142 tests + self-contained/artifacts gates; the `0.1.7` content-block union is adapted — a tool result is a first-class `tool`-role message, and a pre-`0.1.7` `tool-result` wrapper is still read for old logs). The peer range admits every supported line: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; dev/test pins are `0.2.0-rc.2`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; dev/test pins are `0.3.0-rc.1`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Backend | [Ollama](https://ollama.com) (local HTTP API + CLI probe) |
 | Model | Text-only route (`inputModalities: ['text']`); tool calls and tool results are supported |
@@ -355,7 +357,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.2.0-rc.2 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

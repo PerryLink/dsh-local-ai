@@ -82,6 +82,8 @@ export interface Config {
   vision?: boolean
   /** Milliseconds a `/api/show` capability probe stays cached (default 30 s; 0 disables caching). */
   visionCacheTtlMs?: number
+  /** Require a host approval before `ollama_pull` / `ollama_remove` mutate local models (default true; false is an explicit opt-out). */
+  modelChangeApproval?: boolean
   /** Harness-visible → Ollama model mappings. */
   models?: ModelMapping[]
   /** OpenAI-compatible local backends (LM Studio / vLLM / llama.cpp). */
@@ -139,6 +141,7 @@ export interface ResolvedConfig {
   readonly temperature?: number
   readonly vision: boolean
   readonly visionCacheTtlMs: number
+  readonly modelChangeApproval: boolean
   readonly models: readonly ResolvedModelMapping[]
   readonly backends: readonly ResolvedOpenAIBackend[]
   readonly route: readonly ResolvedRouteRule[]
@@ -157,6 +160,7 @@ export const Config: z<Config> = z.object({
   temperature: z.number(),
   vision: z.boolean().default(true),
   visionCacheTtlMs: z.number().default(30_000),
+  modelChangeApproval: z.boolean().default(true),
   models: z.array(z.object({
     name: z.string().required(),
     model: z.string(),
@@ -279,6 +283,7 @@ export function resolveConfig(config: Config = {}): ResolvedConfig {
   const vision = config.vision ?? true
   const visionCacheTtlMs = config.visionCacheTtlMs ?? 30_000
   assertNonNegativeInt('visionCacheTtlMs', visionCacheTtlMs)
+  const modelChangeApproval = config.modelChangeApproval ?? true
 
   const models = resolveMappings(config.models, 'models')
 
@@ -352,6 +357,7 @@ export function resolveConfig(config: Config = {}): ResolvedConfig {
     ...temperature === undefined ? {} : { temperature },
     vision,
     visionCacheTtlMs,
+    modelChangeApproval,
     models,
     backends,
     route,

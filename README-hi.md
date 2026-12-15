@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.40 (released 2026-12-13).
+> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में ollama_list कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
 
@@ -8,7 +8,7 @@
 
 # dsh-local-ai
 
-वर्तमान संस्करण `0.2.40`।
+वर्तमान संस्करण `0.2.41`।
 
 **Ollama को DeepSeek Harness से जोड़ें और स्थानीय मॉडलों को राउट करने योग्य प्रथम-श्रेणी प्रदाता बनाएँ — अनुरोध नियम के अनुसार स्थानीय जाते हैं और विफल होने पर बादल पर लौट आते हैं।**
 
@@ -21,7 +21,7 @@
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-local-ai/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-local-ai/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -104,7 +104,7 @@ README का hero अब **वास्तविक टूल-परिणा�
 
 ## मुख्य क्षमताएँ
 
-`dsh-v0.2.2-rc.4`（2026-11-18）；`dsh-local-ai` Ollama को DeepSeek Harness में प्रथम-श्रेणी का स्थानीय प्रदाता बनाता है:
+`dsh-local-ai` Ollama को DeepSeek Harness में प्रथम-श्रेणी का स्थानीय प्रदाता बनाता है:
 
 - **खोज और प्रबंधन** — `ollama_list` (इंस्टॉल किए मॉडल, चल रहे मॉडल, डिस्क उपयोग), `ollama_show` (पैरामीटर आकार, क्वांटाइज़ेशन, कॉन्टेक्स्ट लंबाई), `ollama_pull` और `ollama_remove`।
 - **हेल्थ चेक** — प्रोसेस की जीवितता (`ollama` CLI से) और API की प्रतिक्रिया (`/api/version` से), दो स्वतंत्र संकेतों के रूप में रिपोर्ट।
@@ -198,7 +198,7 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 | `defaultContextWindow` | `8192` | जब मॉडल का सटीक मान न हो तो कॉन्टेक्स्ट क्षमता |
 | `maxTokens` | `4096` | जब मॉडल का सटीक मान न हो तो प्रति-अनुरोध आउटपुट सीमा |
 | `vision` | `true` | मॉडल के vision बताने पर इमेज समर्थन घोषित और सीरियल करें; `false` रूट को केवल-टेक्स्ट रखता है |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Harness में दिखने वाला नाम → Ollama मॉडल मैपिंग |
+| `models` | `[]` | Harness में दिखने वाला नाम → Ollama मॉडल मैपिंग |
 | `backends` | `[]` | OpenAI-संगत स्थानीय बैकएंड (LM Studio / vLLM / llama.cpp) |
 | `route` | `[]` | स्थानीय मॉडल राउटिंग नियम (पहला मेल जीतता है) |
 
@@ -218,8 +218,9 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 | `temperature` | *(none)* | डिफ़ॉल्ट सैंपलिंग तापमान (0..2); छोड़ने पर प्रदाता का डिफ़ॉल्ट |
 | `vision` | `true` | मॉडल के vision बताने पर इमेज समर्थन घोषित और सीरियल करें; `false` रूट को केवल-टेक्स्ट रखता है |
 | `visionCacheTtlMs` | `30000` | `/api/show` क्षमता जाँच कितने मिलीसेकंड कैश रहती है (`0` कैश बंद; pull/remove उस मॉडल को अमान्य कर देता है) |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models` | `[]` | Harness में दिखने वाला नाम → Ollama मॉडल मैपिंग |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`models[].name` | *(required)* | Harness में दिखने वाला मॉडल नाम (`GenerateOptions.model`) |
+| `modelChangeApproval` | `true` | `ollama_pull`/`ollama_remove` बदलाव से पहले host approval आवश्यक (approval अनुपलब्ध/अस्वीकृत हो तो fail-closed; `false` स्पष्ट opt-out है) |
+| `models` | `[]` | Harness में दिखने वाला नाम → Ollama मॉडल मैपिंग |
+| `models[].name` | *(required)* | Harness में दिखने वाला मॉडल नाम (`GenerateOptions.model`) |
 | `models[].model` | `= name` | Ollama मॉडल id |
 | `models[].contextWindow` | *(none)* | उस मॉडल की कॉन्टेक्स्ट क्षमता |
 | `models[].maxTokens` | *(none)* | उस मॉडल की आउटपुट सीमा |
@@ -228,7 +229,7 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 | `backends[].name` | *(required)* | बैकएंड नाम; प्रदाता id `openai:<name>` पंजीकृत करता है |
 | `backends[].baseURL` | *(required)* | बैकएंड आधार URL जिसमें `/v1` शामिल है, जैसे `http://127.0.0.1:1234/v1` |
 | `backends[].apiKey` | *(none)* | वैकल्पिक bearer API key (अधिकांश स्थानीय सर्वर इसे खाली छोड़ते हैं) |
-| `dsh-v0.2.2-rc.4`（2026-11-18）；`backends[].models` | `[]` | Harness में दिखने वाला नाम → बैकएंड मॉडल मैपिंग |
+| `backends[].models` | `[]` | Harness में दिखने वाला नाम → बैकएंड मॉडल मैपिंग |
 | `backends[].maxTokens` | `4096` | उस बैकएंड की आउटपुट सीमा जब सटीक मान न हो |
 | `backends[].temperature` | *(none)* | उस बैकएंड का सैंपलिंग तापमान |
 | `route` | `[]` | स्थानीय मॉडल राउटिंग नियम (पहला मेल जीतता है) |
@@ -311,13 +312,13 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 
 ## ज्ञात सीमाएँ
 
-- **npm 0.2.0-rc.2** — `@deepseek-ai/dsh@0.2.0-rc.2` के विरुद्ध विकसित और परीक्षित; नए harness बेसलाइन काम करने चाहिए, पर मासिक compat वर्कफ़्लो उन्हें सत्यापित करता है।
+- **npm 0.3.0-rc.1** — `@deepseek-ai/dsh@0.3.0-rc.1` के विरुद्ध विकसित और परीक्षित; नए harness बेसलाइन काम करने चाहिए, पर मासिक compat वर्कफ़्लो उन्हें सत्यापित करता है।
 - **मॉडल के vision बताने पर विज़न** — जिन मॉडलों की `/api/show` क्षमताओं में `vision` है वे `inputModalities: ["text","image"]` घोषित करते हैं और उपयोगकर्ता संदेशों पर base64 इमेज पेलोड ले जाते हैं (`vision: false` से बंद करें); केवल-टेक्स्ट मॉडल अभी भी इमेज सामग्री अस्वीकार करते हैं (`UNSUPPORTED_CONTENT`)।
 - **स्ट्रीम के बीच फ़ॉलबैक** — स्थानीय रूट के सामग्री बनाना शुरू करने के बाद की विफलता ज्यों की त्यों आगे भेजी जाती है (वापस नहीं ली जाती); केवल पहले token से पहले की विफलता बादल पर लौटती है।
 
 ## अन्य DSH प्लगइनों के साथ इंटरऑपरेबिलिटी
 
-**DSH `0.2.0-rc.2`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
+**DSH `0.3.0-rc.1`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
 
 यह प्लगइन अन्य प्लगइनों में **हस्तक्षेप नहीं** करता, जिनमें व्यापक रूप से इंस्टॉल उच्च-स्टार प्लगइन भी शामिल हैं:
 
@@ -338,7 +339,7 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित: तीन typecheck रूलर (इंस्टॉल, CI, checkout) + 142 टेस्ट + self-contained/artifacts गेट; `0.1.7` का कंटेंट-ब्लॉक यूनियन अनुकूलित — टूल परिणाम अब प्रथम-श्रेणी `tool` भूमिका संदेश है, और `0.1.7`-पूर्व का `tool-result` रैपर पुराने लॉग के लिए अब भी पढ़ा जाता है)। peer रेंज हर समर्थित लाइन को स्वीकार करती है: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; dev/test पिन `0.2.0-rc.2` हैं। |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`; `engines.dsh` `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0` है; dev/test पिन `0.3.0-rc.1` हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | बैकएंड | [Ollama](https://ollama.com) (स्थानीय HTTP API + CLI जाँच) |
 | मॉडल | केवल-टेक्स्ट रूट (`inputModalities: ['text']`); टूल कॉल और टूल परिणाम समर्थित |
@@ -357,7 +358,7 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.2.0-rc.2 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

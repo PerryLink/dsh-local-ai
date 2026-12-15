@@ -141,6 +141,43 @@ export function apply(ctx: Context, config: Config = {}): void {
     fetchImpl,
     resolveAttachments: () => ctx.get('attachments'),
   })
+
+  interface LocalAiApprovalRequest {
+    readonly agent: unknown
+    readonly toolName: string
+    readonly reason: string
+    readonly signal?: AbortSignal
+  }
+  interface LocalAiApprovalService {
+    request(request: LocalAiApprovalRequest): Promise<string>
+  }
+
+  /**
+   * Guard a model-mutating tool with the host approval seam. Defaults to
+   * fail-closed: no approval service or any non-`allowed-once` outcome refuses
+   * the action. `modelChangeApproval: false` is the explicit operator opt-out.
+   */
+  const requireModelChangeApproval = async (
+    toolName: 'ollama_pull' | 'ollama_remove',
+    model: string,
+    exec: { readonly agent?: unknown; readonly signal?: AbortSignal },
+  ): Promise<void> => {
+    if (!resolved.modelChangeApproval) return
+    const approval = ctx.get('approval') as LocalAiApprovalService | undefined
+    if (approval === undefined) {
+      throw new Error(`dsh-local-ai: ${toolName} requires host approval, but the approval service is unavailable (set modelChangeApproval: false to opt out)`)
+    }
+    const action = toolName === 'ollama_pull' ? 'download' : 'delete'
+    const outcome = await approval.request({
+      agent: exec.agent,
+      toolName,
+      reason: `dsh-local-ai: ${toolName} will ${action} local model ${JSON.stringify(model.slice(0, 200))}`,
+      ...(exec.signal === undefined ? {} : { signal: exec.signal }),
+    })
+    if (outcome !== 'allowed-once') {
+      throw new Error(`dsh-local-ai: ${toolName} was not approved (${outcome})`)
+    }
+  }
   // Service Provider — registers the ollama/openai:* adapter routes, the five management tools, and the /ollama command.
   ctx.llm.registerAdapter([OLLAMA_PROVIDER], adapter)
 
@@ -231,6 +268,7 @@ export function apply(ctx: Context, config: Config = {}): void {
     },
     async execute(args, exec): Promise<JsonValue> {
       const name = (args as { name: string }).name
+      await requireModelChangeApproval('ollama_pull', name, exec)
       const result = await pullModel(resolved.baseURL, name, fetchImpl, exec.signal)
       // The cached `/api/show` answer for this model predates the pull.
       adapter.invalidateVision(name)
@@ -250,6 +288,7 @@ export function apply(ctx: Context, config: Config = {}): void {
     },
     async execute(args, exec): Promise<JsonValue> {
       const name = (args as { name: string }).name
+      await requireModelChangeApproval('ollama_remove', name, exec)
       await removeModel(resolved.baseURL, name, fetchImpl, exec.signal)
       // A removed model must not keep answering from the capability cache.
       adapter.invalidateVision(name)
