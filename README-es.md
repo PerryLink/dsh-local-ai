@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
+> npm package: dsh-local-ai@0.2.42 (released 2026-12-18).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-local-ai: la llamada ollama_list expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
 
@@ -8,15 +8,14 @@
 
 # dsh-local-ai
 
-Versión actual `0.2.41`.
+Versión actual `0.2.42`.
 
 **Conecta Ollama a DeepSeek Harness y convierte los modelos locales en un proveedor de primera clase enrutable: las peticiones van a local según reglas y vuelven a la nube si fallan.**
 
 Un plugin headless puramente host-side: descubre, descarga, elimina e inspecciona modelos locales, enruta por tipo de tarea o palabra clave y obtén un resumen de estado con `/ollama`, todo en un mismo bundle.
 
-Última verificación: DeepSeek Harness.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -312,13 +311,13 @@ Sí, cuando el modelo informa la capacidad: un modelo cuyas capacidades de `/api
 
 ## Limitaciones conocidas
 
-- **npm 0.3.0-rc.1** — desarrollado y probado contra `@deepseek-ai/dsh@0.3.0-rc.1`; se espera que baselines más nuevos del harness funcionen, pero los verifica el workflow de compatibilidad mensual.
+- **npm 0.3.0-rc.4** — desarrollado y probado contra `@deepseek-ai/dsh@0.3.0-rc.4`; se espera que baselines más nuevos del harness funcionen, pero los verifica el workflow de compatibilidad mensual.
 - **Visión cuando el modelo la informa** — los modelos cuyas capacidades de `/api/show` incluyen `vision` declaran `inputModalities: ["text","image"]` y llevan cargas de imagen base64 en los mensajes de usuario (se desactiva con `vision: false`); los modelos solo de texto siguen rechazando contenido de imagen (`UNSUPPORTED_CONTENT`).
 - **Respaldo a mitad de flujo** — una vez que una ruta local ha empezado a producir contenido, un fallo posterior se reenvía (no se retira); solo un fallo antes del primer token vuelve a la nube.
 
 ## Interoperabilidad con otros plugins DSH
 
-Verificado contra **DSH `0.3.0-rc.1`** (el runtime para el que se publica este README) y el conjunto de plugins de muchas estrellas sondeado el 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.4`** (el runtime para el que se publica este README) y el conjunto de plugins de muchas estrellas sondeado el 2026-10-05.
 
 Este plugin **no interfiere** con otros plugins, incluidos los de muchas estrellas ampliamente instalados:
 
@@ -339,7 +338,7 @@ Evidencia estática: `dsh-plugin-doctor` K10–K13 informan `pass` en todas las 
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`; `engines.dsh` es `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; los pins de dev/test son `0.3.0-rc.1`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4`; `engines.dsh` es `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; los pins de dev/test son `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Backend | [Ollama](https://ollama.com) (API HTTP local + sonda CLI) |
 | Modelo | Ruta solo de texto (`inputModalities: ['text']`); se admiten llamadas a herramientas y resultados de herramientas |
@@ -358,7 +357,7 @@ Evidencia estática: `dsh-plugin-doctor` K10–K13 informan `pass` en todas las 
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.4 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

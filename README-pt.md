@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
+> npm package: dsh-local-ai@0.2.42 (released 2026-12-18).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-local-ai: a chamada ollama_list expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
 
@@ -8,15 +8,14 @@
 
 # dsh-local-ai
 
-Versão atual `0.2.41`.
+Versão atual `0.2.42`.
 
 **Conecte o Ollama ao DeepSeek Harness e transforme modelos locais em um provedor de primeira classe roteável: as requisições vão para o local por regra e voltam para a nuvem quando falham.**
 
 Um plugin headless puramente host-side: descubra, baixe, remova e inspecione modelos locais, roteie por tipo de tarefa ou palavra-chave e obtenha um resumo de status com `/ollama`, tudo em um único bundle.
 
-Última verificação: DeepSeek Harness.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -312,13 +311,13 @@ Sim, quando o modelo reporta a capacidade: um modelo cujas capacidades de `/api/
 
 ## Limitações conhecidas
 
-- **npm 0.3.0-rc.1** — desenvolvido e testado contra `@deepseek-ai/dsh@0.3.0-rc.1`; baselines mais novos do harness devem funcionar, mas são verificados pelo workflow de compatibilidade mensal.
+- **npm 0.3.0-rc.4** — desenvolvido e testado contra `@deepseek-ai/dsh@0.3.0-rc.4`; baselines mais novos do harness devem funcionar, mas são verificados pelo workflow de compatibilidade mensal.
 - **Visão quando o modelo reporta** — modelos cujas capacidades de `/api/show` incluem `vision` declaram `inputModalities: ["text","image"]` e carregam payloads de imagem base64 nas mensagens de usuário (desative com `vision: false`); modelos somente texto continuam rejeitando conteúdo de imagem (`UNSUPPORTED_CONTENT`).
 - **Fallback no meio do stream** — depois que uma rota local começa a produzir conteúdo, uma falha posterior é repassada (não retirada); só uma falha antes do primeiro token volta para a nuvem.
 
 ## Interoperabilidade com outros plugins DSH
 
-Verificado contra **DSH `0.3.0-rc.1`** (o runtime para o qual este README é publicado) e o conjunto de plugins de muitas estrelas sondado em 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.4`** (o runtime para o qual este README é publicado) e o conjunto de plugins de muitas estrelas sondado em 2026-10-05.
 
 Este plugin **não interfere** em outros plugins, incluindo os de muitas estrelas amplamente instalados:
 
@@ -339,7 +338,7 @@ Evidência estática: `dsh-plugin-doctor` K10–K13 reportam `pass` em todas as 
 
 | Superfície | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`; `engines.dsh` é `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; os pins de dev/test são `0.3.0-rc.1`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4`; `engines.dsh` é `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; os pins de dev/test são `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Backend | [Ollama](https://ollama.com) (API HTTP local + sonda CLI) |
 | Modelo | Rota somente texto (`inputModalities: ['text']`); chamadas de ferramenta e resultados de ferramenta são suportados |
@@ -358,7 +357,7 @@ Evidência estática: `dsh-plugin-doctor` K10–K13 reportam `pass` em todas as 
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.4 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

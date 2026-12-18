@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
+> npm package: dsh-local-ai@0.2.42 (released 2026-12-18).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai real tool-result card: the ollama_list call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
 
@@ -8,13 +8,13 @@
 
 # dsh-local-ai
 
-Current version `0.2.41`.
+Current version `0.2.42`.
 
 **Hook Ollama into DeepSeek Harness so local models become a routable first-class provider — requests go local by rule and fall back to the cloud when they fail.**
 
 A headless, pure-host plugin: discover, pull, remove, and inspect local models, route by task type or keyword, and get a one-shot status overview from `/ollama` — all in one bundle.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -311,13 +311,13 @@ Yes, when the model reports the capability: a model whose `/api/show` capabiliti
 ## Known limitations
 
 - **Local model pull/remove require host approval by default.** `ollama_pull` and `ollama_remove` ask the host `approval` seam before mutating; if the approval service is unavailable or the outcome is not `allowed-once`, the write fails closed. Only an explicit `modelChangeApproval: false` disables that gate (not recommended). Host tool policy can further restrict or disable the tools.
-- **npm 0.3.0-rc.1** — developed and tested against `@deepseek-ai/dsh@0.3.0-rc.1`; newer harness baselines are expected to work but are verified by the monthly compat workflow.
+- **npm 0.3.0-rc.4** — developed and tested against `@deepseek-ai/dsh@0.3.0-rc.4`; newer harness baselines are expected to work but are verified by the monthly compat workflow.
 - **Vision when the model reports it** — models whose `/api/show` capabilities include `vision` declare `inputModalities: ["text","image"]` and carry base64 image payloads on user messages (opt out with `vision: false`); text-only models still reject image content (`UNSUPPORTED_CONTENT`).
 - **Mid-stream fallback** — once a local route has started producing content, a later failure is forwarded (not retracted); only a failure before the first token falls back to the cloud.
 
 ## Interoperability with other DSH plugins
 
-Verified against **DSH `0.3.0-rc.1`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
+Verified against **DSH `0.3.0-rc.4`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
 
 This plugin **does not interfere** with other plugins, including the widely installed high-star ones:
 
@@ -338,7 +338,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; dev/test pins are `0.3.0-rc.1`. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`; dev/test pins are `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Backend | [Ollama](https://ollama.com) (local HTTP API + CLI probe) |
 | Model | Text-only route (`inputModalities: ['text']`); tool calls and tool results are supported |
@@ -357,7 +357,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.4 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

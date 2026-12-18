@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
+> npm package: dsh-local-ai@0.2.42 (released 2026-12-18).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai 真实工具结果卡片：DeepSeek Harness Web UI 中 ollama_list 工具调用展开后的输入参数与真实输出">
 
@@ -8,13 +8,13 @@
 
 # dsh-local-ai
 
-当前版本 `0.2.41`。
+当前版本 `0.2.42`。
 
 **把 Ollama 接进 DeepSeek Harness，让本地模型成为可路由的一等提供方——请求按规则走本地，失败自动回退云端。**
 
 无 UI 的纯 host 插件：发现、拉取、删除、查看本地模型，按任务类型或关键词分流，`/ollama` 一键状态总览，全部装在一个 bundle 里。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -311,13 +311,13 @@ profile patch 覆盖示例：
 ## 已知限制
 
 - **本地模型的 pull/remove 默认需要宿主审批。** `ollama_pull` 与 `ollama_remove` 在执行前调用宿主 `approval` seam；审批服务不可用或未返回 `allowed-once` 时 fail-closed 拒绝写入。只有显式配置 `modelChangeApproval: false` 才关闭该审批（不建议）。仍可通过宿主工具策略进一步限制/禁用这两个工具。
-- **npm 0.3.0-rc.1** —— 针对 `@deepseek-ai/dsh@0.3.0-rc.1` 开发与测试；更新版本的 harness 基线预期可用，但由每月 compat workflow 验证。
+- **npm 0.3.0-rc.4** —— 针对 `@deepseek-ai/dsh@0.3.0-rc.4` 开发与测试；更新版本的 harness 基线预期可用，但由每月 compat workflow 验证。
 - **模型声明 vision 时启用视觉** —— `/api/show` capabilities 含 `vision` 的模型声明 `inputModalities: ["text","image"]`，并在用户消息上携带 base64 图片载荷（可用 `vision: false` 退出）；纯文本模型仍拒绝图片内容（`UNSUPPORTED_CONTENT`）。
 - **中途失败不回退** —— 本地路由一旦开始产出内容，之后的失败会透传（无法撤回）；只有首个 token 前的失败才回退云端。
 
 ## 与其他 DSH 插件的互操作性
 
-已对照 **DSH `0.3.0-rc.1`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
+已对照 **DSH `0.3.0-rc.4`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
 
 本插件**不干扰**其他插件，包括广泛安装的高星插件：
 
@@ -338,7 +338,7 @@ profile patch 覆盖示例：
 
 | 项目 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`；`engines.dsh` 为 `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`；dev/test 钉号 `0.3.0-rc.1`。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4`；`engines.dsh` 为 `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`；dev/test 钉号 `0.3.0-rc.4`。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 后端 | [Ollama](https://ollama.com)（本地 HTTP API + CLI 探测） |
 | 模型 | 纯文本路由（`inputModalities: ['text']`）；支持工具调用与工具结果 |
@@ -357,7 +357,7 @@ profile patch 覆盖示例：
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.4 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)

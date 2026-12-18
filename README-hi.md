@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.41 (released 2026-12-15).
+> npm package: dsh-local-ai@0.2.42 (released 2026-12-18).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में ollama_list कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
 
@@ -8,15 +8,14 @@
 
 # dsh-local-ai
 
-वर्तमान संस्करण `0.2.41`।
+वर्तमान संस्करण `0.2.42`।
 
 **Ollama को DeepSeek Harness से जोड़ें और स्थानीय मॉडलों को राउट करने योग्य प्रथम-श्रेणी प्रदाता बनाएँ — अनुरोध नियम के अनुसार स्थानीय जाते हैं और विफल होने पर बादल पर लौट आते हैं।**
 
 शुद्ध host-side हेडलेस प्लगइन: स्थानीय मॉडल खोजें, खींचें, हटाएँ और निरीक्षण करें, कार्य-प्रकार या कीवर्ड से राउट करें, और `/ollama` से एक-नज़र में स्थिति देखें — सब एक ही bundle में।
 
-अंतिम सत्यापन: DeepSeek Harness.
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -312,13 +311,13 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 
 ## ज्ञात सीमाएँ
 
-- **npm 0.3.0-rc.1** — `@deepseek-ai/dsh@0.3.0-rc.1` के विरुद्ध विकसित और परीक्षित; नए harness बेसलाइन काम करने चाहिए, पर मासिक compat वर्कफ़्लो उन्हें सत्यापित करता है।
+- **npm 0.3.0-rc.4** — `@deepseek-ai/dsh@0.3.0-rc.4` के विरुद्ध विकसित और परीक्षित; नए harness बेसलाइन काम करने चाहिए, पर मासिक compat वर्कफ़्लो उन्हें सत्यापित करता है।
 - **मॉडल के vision बताने पर विज़न** — जिन मॉडलों की `/api/show` क्षमताओं में `vision` है वे `inputModalities: ["text","image"]` घोषित करते हैं और उपयोगकर्ता संदेशों पर base64 इमेज पेलोड ले जाते हैं (`vision: false` से बंद करें); केवल-टेक्स्ट मॉडल अभी भी इमेज सामग्री अस्वीकार करते हैं (`UNSUPPORTED_CONTENT`)।
 - **स्ट्रीम के बीच फ़ॉलबैक** — स्थानीय रूट के सामग्री बनाना शुरू करने के बाद की विफलता ज्यों की त्यों आगे भेजी जाती है (वापस नहीं ली जाती); केवल पहले token से पहले की विफलता बादल पर लौटती है।
 
 ## अन्य DSH प्लगइनों के साथ इंटरऑपरेबिलिटी
 
-**DSH `0.3.0-rc.1`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
+**DSH `0.3.0-rc.4`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
 
 यह प्लगइन अन्य प्लगइनों में **हस्तक्षेप नहीं** करता, जिनमें व्यापक रूप से इंस्टॉल उच्च-स्टार प्लगइन भी शामिल हैं:
 
@@ -339,7 +338,7 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`; `engines.dsh` `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0` है; dev/test पिन `0.3.0-rc.1` हैं। |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4`; `engines.dsh` `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0` है; dev/test पिन `0.3.0-rc.4` हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | बैकएंड | [Ollama](https://ollama.com) (स्थानीय HTTP API + CLI जाँच) |
 | मॉडल | केवल-टेक्स्ट रूट (`inputModalities: ['text']`); टूल कॉल और टूल परिणाम समर्थित |
@@ -358,7 +357,7 @@ health ──▶ /api/version (API) + ollama list (प्रोसेस)
 
 ```sh
 pnpm install        # node ^22.19 || >=24
-pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.1 types
+pnpm run typecheck  # tsc: src + tests against the published 0.3.0-rc.4 types
 pnpm run typecheck:ci  # strict tsc against published rc.2 types (skipLibCheck off)
 pnpm test           # vitest: real Context/LlmRuntime/ToolRuntime/CommandRuntime/subprocess seams
 pnpm run test:coverage  # coverage gate (90/80/90/90)
