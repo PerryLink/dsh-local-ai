@@ -36,6 +36,16 @@ export type { Config as LocalAiConfig, ModelMapping, OpenAICompatibleBackend, Re
 export { OpenAICompatibleAdapter } from './openai-adapter.ts'
 export { VERSION } from './version.ts'
 export { REDACTED, redactSecrets, sanitizeEndpoint, sanitizePath, sanitizeText, truncate } from './sanitize.ts'
+export {
+  LOOPBACK_LITERALS,
+  LOCAL_DISCOVERY_WHITELIST,
+  CONTEXT_TIER_SLOTS,
+  RECOMMENDED_KV_CACHE_TYPES,
+  validateOfflineLockTarget,
+  buildWhitelistedReadOnlyProbes,
+  selectFixedContextSlot,
+} from './offline-lock.ts'
+export type { OfflineLockFetchPolicy } from './offline-lock.ts'
 
 /** Format a byte count into a compact human-readable string. */
 export function formatBytes(bytes: number): string {
