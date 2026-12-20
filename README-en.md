@@ -1,6 +1,6 @@
 <div align="center">
 
-> npm package: dsh-local-ai@0.2.42 (released 2026-12-18).
+> npm package: dsh-local-ai@0.2.43 (released 2026-12-20).
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-local-ai/main/docs/assets/dsh-local-ai-tool-card-2026-12-13.png" width="100%" alt="dsh-local-ai real tool-result card: the ollama_list call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
 
@@ -8,7 +8,7 @@
 
 # dsh-local-ai
 
-Current version `0.2.42`.
+Current version `0.2.43`.
 
 **Hook Ollama into DeepSeek Harness so local models become a routable first-class provider — requests go local by rule and fall back to the cloud when they fail.**
 
