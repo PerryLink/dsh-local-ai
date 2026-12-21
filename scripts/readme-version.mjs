@@ -17,10 +17,18 @@ import { fileURLToPath } from 'node:url'
 /** Repository root. */
 export const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 
-/** Every localized README that must carry the npm banner. */
+/** Every localized README whose version lines are managed by this module. */
 export const README_FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 
-/** Files that also carry a localized "current version" sentence. */
+/**
+ * v2.1 bilingual READMEs intentionally omit handwritten version lines: the
+ * package.json, npm badge and CHANGELOG carry version metadata. Version lines
+ * that do still exist there are validated, but their absence is not a failure.
+ * The legacy es/pt/hi translations keep their npm banners until archived.
+ */
+export const V2_README_FILES = new Set(['README.md', 'README-en.md'])
+
+/** Files that carry a localized "current version" sentence when one is present. */
 export const CURRENT_VERSION_FILES = new Set(['README.md', 'README-en.md'])
 
 /** `> npm package: dsh-local-ai@<version> (released <YYYY-MM-DD>).` */
@@ -60,9 +68,10 @@ export function readReleaseDate(version) {
  */
 export function readmeVersionFailures(file, text, version, date) {
   const failures = []
+  const v2 = V2_README_FILES.has(file)
   const banner = NPM_BANNER.exec(text)
   if (banner === null) {
-    failures.push(`${file}: missing "> npm package: dsh-local-ai@<version> (released <date>)." banner`)
+    if (!v2) failures.push(`${file}: missing "> npm package: dsh-local-ai@<version> (released <date>)." banner`)
   } else {
     if (banner[2] !== version) failures.push(`${file}: npm banner version is ${banner[2]}, expected ${version} from package.json`)
     if (banner[4] !== date) failures.push(`${file}: npm banner date is ${banner[4]}, expected ${date} from CHANGELOG.md`)
@@ -70,7 +79,7 @@ export function readmeVersionFailures(file, text, version, date) {
 
   const current = CURRENT_VERSION.exec(text)
   if (current === null) {
-    if (CURRENT_VERSION_FILES.has(file)) failures.push(`${file}: missing the localized current-version line`)
+    if (!v2 && CURRENT_VERSION_FILES.has(file)) failures.push(`${file}: missing the localized current-version line`)
   } else if (current[2] !== version) {
     failures.push(`${file}: current-version line is ${current[2]}, expected ${version} from package.json`)
   }

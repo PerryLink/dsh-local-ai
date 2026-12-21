@@ -41,7 +41,14 @@ describe('README version helpers', () => {
     expect(failures.some(failure => failure.includes('npm banner version'))).toBe(true)
     expect(failures.some(failure => failure.includes('npm banner date'))).toBe(true)
     expect(failures.some(failure => failure.includes('current-version line'))).toBe(true)
-    expect(readmeVersionFailures('README.md', '# no version here\n', version, date!)).toHaveLength(2)
+    // The legacy translations still require their npm banner.
+    expect(readmeVersionFailures('README-es.md', '# no version here\n', version, date!)).toHaveLength(1)
+    // v2.1 bilingual READMEs intentionally carry no handwritten version lines.
+    expect(readmeVersionFailures('README.md', '# no version here\n', version, date!)).toEqual([])
+    expect(readmeVersionFailures('README-en.md', '# no version here\n', version, date!)).toEqual([])
+    // A version line that is present in a v2 README must still be current.
+    const staleV2 = '当前版本 `0.0.1`。\n'
+    expect(readmeVersionFailures('README.md', staleV2, version, date!).some(failure => failure.includes('current-version line'))).toBe(true)
   })
 
   it('keeps every repository README in sync with package.json + CHANGELOG.md', () => {

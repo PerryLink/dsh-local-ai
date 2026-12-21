@@ -1,19 +1,5 @@
 [
   {
-    "path": "docs/assets/dsh-local-ai-hero.png",
-    "kind": "hero",
-    "alt": "dsh-local-ai terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-local-ai test run; 143 tests passed.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-local-ai-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-local-ai terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-local-ai-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-local-ai real tool-result card: the ollama_list call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
