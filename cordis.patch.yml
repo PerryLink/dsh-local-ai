@@ -6,7 +6,7 @@
 # local model until you configure at least one rule (or select the `ollama`
 # provider explicitly).
 - insert:
-    - id: dsh-local-ai
+    - id: perrylink-local-ai
       name: dsh-local-ai
       config:
         # Ollama HTTP API base URL; /api/* paths are appended by the plugin.
