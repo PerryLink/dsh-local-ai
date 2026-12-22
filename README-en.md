@@ -10,6 +10,10 @@
 DSH `>=0.3.0-rc.4 <0.4.0-0` (verified `0.1.2-rc.1` through `0.3.0-rc.4`) · Node `>=24.9.0 <25` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek
 <!-- /automd:compat -->
 
+<!-- automd:npm-downloads -->
+> npm total downloads: **25,858** (2026-08-17 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-08-17:2026-12-21/dsh-local-ai); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
 ![dsh-local-ai real tool-result card](docs/assets/dsh-local-ai-tool-card-2026-12-13.png)
 
 *Real tool-result card (2026-12-13, DSH `dsh-v0.3.0-rc.1`): `ollama_list` lists 3 local models (6.6 GB total, `llama3.2:3b` running); the same turn also ran `ollama_show` (3.2B / Q4_K_M / context 131072) and `ollama_health` (API ok v0.5.1, process not detected).*

@@ -10,6 +10,10 @@
 DSH `>=0.3.0-rc.4 <0.4.0-0`（已验证 `0.1.2-rc.1` 至 `0.3.0-rc.4`）· Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关
 <!-- /automd:compat -->
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**25,858**（2026-08-17 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-17:2026-12-21/dsh-local-ai)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ![dsh-local-ai 真实工具结果卡片](docs/assets/dsh-local-ai-tool-card-2026-12-13.png)
 
 *真实工具结果卡片（2026-12-13，DSH `dsh-v0.3.0-rc.1`）：`ollama_list` 列出本机 3 个本地模型（共 6.6 GB，`llama3.2:3b` 运行中）；同一轮还真实调用了 `ollama_show`（3.2B / Q4_K_M / context 131072）与 `ollama_health`（API ok v0.5.1；进程未探测到）。*

@@ -11,14 +11,17 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const LANGUAGES = [
   ['README.md', 'zh'],
   ['README-en.md', 'en'],
+  ['README-es.md', 'es'],
+  ['README-pt.md', 'pt'],
+  ['README-hi.md', 'hi'],
 ]
 
 const headingsOf = (text) => text.split(/\r?\n/u)
   .map(line => /^##\s+(.+)$/u.exec(line)?.[1]?.trim())
   .filter((heading) => heading !== undefined)
 
-const CONFIG_HEADING = /^##\s+(?:Configuration|配置)\s*$/u
-const CONFIG_HEADERS = new Set(['Key', '键'])
+const CONFIG_HEADING = /^##\s+(?:Configuration|配置|Configuración|Configuração|कॉन्फ़िगरेशन)\s*$/u
+const CONFIG_HEADERS = new Set(['Key', '键', 'Clave', 'Chave', 'कुंजी'])
 
 const configKeysOf = (text) => {
   const lines = text.split(/\r?\n/u)
@@ -51,7 +54,7 @@ const refText = readFileSync(refPath, 'utf8')
 const refHeadings = headingsOf(refText)
 const refKeys = configKeysOf(refText)
 
-for (const [file, label] of LANGUAGES.slice(1)) {
+for (const [file, label] of LANGUAGES) {
   const filePath = path.join(root, file)
   if (!existsSync(filePath)) {
     failures.push(`${file}: missing (${label})`)
