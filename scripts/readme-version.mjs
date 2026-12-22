@@ -21,12 +21,11 @@ export const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 export const README_FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 
 /**
- * v2.1 bilingual READMEs intentionally omit handwritten version lines: the
- * package.json, npm badge and CHANGELOG carry version metadata. Version lines
+ * All localized READMEs are v2.1 and intentionally omit handwritten version lines:
+ * the package.json, npm badge and CHANGELOG carry version metadata. Version lines
  * that do still exist there are validated, but their absence is not a failure.
- * The legacy es/pt/hi translations keep their npm banners until archived.
  */
-export const V2_README_FILES = new Set(['README.md', 'README-en.md'])
+export const V2_README_FILES = new Set(README_FILES)
 
 /** Files that carry a localized "current version" sentence when one is present. */
 export const CURRENT_VERSION_FILES = new Set(['README.md', 'README-en.md'])

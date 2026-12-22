@@ -41,8 +41,8 @@ describe('README version helpers', () => {
     expect(failures.some(failure => failure.includes('npm banner version'))).toBe(true)
     expect(failures.some(failure => failure.includes('npm banner date'))).toBe(true)
     expect(failures.some(failure => failure.includes('current-version line'))).toBe(true)
-    // The legacy translations still require their npm banner.
-    expect(readmeVersionFailures('README-es.md', '# no version here\n', version, date!)).toHaveLength(1)
+    // All localized READMEs are v2.1 and no longer require handwritten banners.
+    expect(readmeVersionFailures('README-es.md', '# no version here\n', version, date!)).toEqual([])
     // v2.1 bilingual READMEs intentionally carry no handwritten version lines.
     expect(readmeVersionFailures('README.md', '# no version here\n', version, date!)).toEqual([])
     expect(readmeVersionFailures('README-en.md', '# no version here\n', version, date!)).toEqual([])
