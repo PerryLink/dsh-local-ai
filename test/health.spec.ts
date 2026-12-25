@@ -33,8 +33,13 @@ describe('checkProcessHealth', () => {
 
   afterAll(async () => {
     // Dispose the mounted services (the subprocess provider owns live handles).
+    // Cordis 4.x sync disposers return undefined rather than a Promise (#13691).
     const ctx = await ctxPromise
-    await ctx.fiber.dispose().catch(() => undefined)
+    try {
+      await Promise.resolve(ctx.fiber.dispose())
+    } catch {
+      // Ignore teardown errors in test cleanup.
+    }
   })
 
   it('reports present when the probe command exits 0', async () => {
