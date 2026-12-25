@@ -7,7 +7,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai) [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-local-ai/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-local-ai/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE) [![npm downloads](https://img.shields.io/npm/dm/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai) [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-local-ai?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-local-ai?ref=badge)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` (verified `0.1.2-rc.1` through `0.3.0-rc.4`) · Node `>=24.9.0 <25` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek
+DSH `>=0.3.0-rc.4 <0.5.0-0` (verified `0.1.2-rc.1` through `0.3.0-rc.4`) · Node `>=24.9.0 <25` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -113,7 +113,7 @@ The 11 most common keys are shown below; see [docs/configuration.md](docs/config
 
 | Dimension | Requirement |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` (verified `0.1.2-rc.1` through `0.3.0-rc.4`) |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` (verified `0.1.2-rc.1` through `0.3.0-rc.4`) |
 | Node.js | `>=24.9.0 <25` |
 | Peer Dependencies | `@deepseek-ai/dsh-attachment`, `@deepseek-ai/dsh-commands`, `@deepseek-ai/dsh-llm`, `@deepseek-ai/dsh-subprocess`, `@deepseek-ai/dsh-timeout`, `@deepseek-ai/dsh-tools` |
 | Lifecycle | Transactional profile-bundle install, activates on profile restart, supports `dispose` |
