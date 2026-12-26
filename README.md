@@ -113,7 +113,7 @@ dsh plugin --profile <name> add dsh-local-ai
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0`（历史验证覆盖 `0.1.2-rc.1` 至 `0.3.0-rc.4`） |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0`（历史验证覆盖 `0.1.2-rc.1` 至 `0.4.0-alpha.1`） |
 | Node.js | `>=24.9.0 <25` |
 | 依赖插件 | `@deepseek-ai/dsh-attachment`、`@deepseek-ai/dsh-commands`、`@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-subprocess`、`@deepseek-ai/dsh-timeout`、`@deepseek-ai/dsh-tools` |
 | 生命周期 | 事务式 profile-bundle 安装，重启 profile 生效，支持 `dispose` 清理 |
