@@ -143,8 +143,16 @@ export function renderOperation(value: JsonValue): string {
 export function apply(ctx: Context, config: Config = {}): void {
   const resolved = resolveConfig(config)
   const logger = ctx.logger('local-ai')
-  // Lazily-bound so tests can stub `globalThis.fetch` before a call.
-  const fetchImpl: FetchLike = (input, init) => globalThis.fetch(input, init)
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  // Lazily-bound so tests can stub `globalThis.fetch` before a call, and fused
+  // with Cordis 4.x `ctx.fiber.signal` so unload/HMR aborts in-flight local calls.
+  const fetchImpl: FetchLike = (input, init) => {
+    if (fiberSignal === undefined) return globalThis.fetch(input, init)
+    const signal = init?.signal != null && typeof AbortSignal.any === 'function'
+      ? AbortSignal.any([init.signal, fiberSignal])
+      : (init?.signal ?? fiberSignal)
+    return globalThis.fetch(input, { ...init, signal })
+  }
 
   const adapter = new OllamaAdapter({
     config: () => resolved,
@@ -203,6 +211,7 @@ export function apply(ctx: Context, config: Config = {}): void {
   // Routing waterfall: passthrough by default; a matched rule re-routes to the
   // local model and falls back to `next()` (the cloud) when local fails first.
   ctx.on('llm/stream', (options: GenerateOptions, next: () => AsyncIterable<StreamChunk>): AsyncIterable<StreamChunk> => {
+    if (fiberSignal?.aborted) return next()
     const decision = decideRoute(options, resolved)
     if (decision === undefined) return next()
     return routeLocal((reRouted: GenerateOptions) => ctx.llm.stream(reRouted), options, decision, next)

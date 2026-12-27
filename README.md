@@ -7,7 +7,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai) [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-local-ai/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-local-ai/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE) [![npm downloads](https://img.shields.io/npm/dm/dsh-local-ai?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-local-ai) [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-local-ai?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-local-ai?ref=badge)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0`（已验证 `0.1.2-rc.1` 至 `0.4.0-alpha.1`）· Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `0.1.2-rc.1` 至 `0.4.0-rc.1`）· Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -17,6 +17,11 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0`（已验证 `0.1.2-rc.1` 至 `0.4.0-alpha.1`）·
 ![dsh-local-ai 真实工具结果卡片](docs/assets/dsh-local-ai-tool-card-2026-12-13.png)
 
 *真实工具结果卡片（2026-12-13，DSH `dsh-v0.3.0-rc.1`）：`ollama_list` 列出本机 3 个本地模型（共 6.6 GB，`llama3.2:3b` 运行中）；同一轮还真实调用了 `ollama_show`（3.2B / Q4_K_M / context 131072）与 `ollama_health`（API ok v0.5.1；进程未探测到）。*
+
+
+### 装完后第一句试试
+
+> 使用 dsh-local-ai 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
@@ -56,6 +61,11 @@ dsh plugin --profile <name> add dsh-local-ai
 ### 3. 检查本地模型状态
 
 重启目标 profile 后，输入斜杠命令 `/ollama`，或直接让 agent 调用 `ollama_list` / `ollama_health` 查看本机模型与运行状态。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -113,7 +123,7 @@ dsh plugin --profile <name> add dsh-local-ai
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0`（历史验证覆盖 `0.1.2-rc.1` 至 `0.4.0-alpha.1`） |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0`（历史验证覆盖 `0.1.2-rc.1` 至 `0.4.0-rc.1`） |
 | Node.js | `>=24.9.0 <25` |
 | 依赖插件 | `@deepseek-ai/dsh-attachment`、`@deepseek-ai/dsh-commands`、`@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-subprocess`、`@deepseek-ai/dsh-timeout`、`@deepseek-ai/dsh-tools` |
 | 生命周期 | 事务式 profile-bundle 安装，重启 profile 生效，支持 `dispose` 清理 |
