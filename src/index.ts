@@ -141,17 +141,34 @@ export function renderOperation(value: JsonValue): string {
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: Config = {}): void {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('local-ai')
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   // Lazily-bound so tests can stub `globalThis.fetch` before a call, and fused
   // with Cordis 4.x `ctx.fiber.signal` so unload/HMR aborts in-flight local calls.
-  const fetchImpl: FetchLike = (input, init) => {
-    if (fiberSignal === undefined) return globalThis.fetch(input, init)
-    const signal = init?.signal != null && typeof AbortSignal.any === 'function'
-      ? AbortSignal.any([init.signal, fiberSignal])
-      : (init?.signal ?? fiberSignal)
-    return globalThis.fetch(input, { ...init, signal })
+  const fetchImpl: FetchLike = async (input, init) => {
+    if (fiberSignal === undefined) return await globalThis.fetch(input, init)
+    const reqSignal = init?.signal
+    if (reqSignal == null || reqSignal === fiberSignal) {
+      return await globalThis.fetch(input, { ...init, signal: fiberSignal })
+    }
+    const controller = new AbortController()
+    const onReqAbort = () => controller.abort(reqSignal.reason)
+    const onFiberAbort = () => controller.abort(fiberSignal.reason)
+    if (reqSignal.aborted) controller.abort(reqSignal.reason)
+    else if (fiberSignal.aborted) controller.abort(fiberSignal.reason)
+    else {
+      reqSignal.addEventListener('abort', onReqAbort, { once: true })
+      fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
+    }
+    try {
+      return await globalThis.fetch(input, { ...init, signal: controller.signal })
+    } finally {
+      reqSignal.removeEventListener('abort', onReqAbort)
+      fiberSignal.removeEventListener('abort', onFiberAbort)
+    }
   }
 
   const adapter = new OllamaAdapter({
@@ -211,21 +228,52 @@ export function apply(ctx: Context, config: Config = {}): void {
   // Routing waterfall: passthrough by default; a matched rule re-routes to the
   // local model and falls back to `next()` (the cloud) when local fails first.
   ctx.on('llm/stream', (options: GenerateOptions, next: () => AsyncIterable<StreamChunk>): AsyncIterable<StreamChunk> => {
-    if (fiberSignal?.aborted) return next()
+    if (fiber?.isDisposed || fiberSignal?.aborted) return next()
     const decision = decideRoute(options, resolved)
     if (decision === undefined) return next()
     return routeLocal((reRouted: GenerateOptions) => ctx.llm.stream(reRouted), options, decision, next)
   })
 
-  ctx.tools.register(defineTool({
+  const registerTool = (label: string, def: ReturnType<typeof defineTool>): void => {
+    if (typeof ctx.effect === 'function') {
+      ctx.effect(() => ctx.tools.register(def), label)
+    } else {
+      ctx.tools.register(def)
+    }
+  }
+
+  registerTool('dsh-local-ai: ollama_list', defineTool({
     name: 'ollama_list',
     description: 'List local Ollama models with disk usage and which are currently loaded (running).',
     parameters: {},
     output: {
-      schema: { type: 'json' },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          models: {
+            type: 'array',
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                name: { type: 'string' },
+                size: { type: 'number' },
+                parameterSize: { type: 'string' },
+                quantization: { type: 'string' },
+                running: { type: 'boolean' },
+              },
+            },
+          },
+          running: { type: 'array', items: { type: 'string' } },
+          count: { type: 'integer' },
+          totalBytes: { type: 'number' },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: renderList(value) }],
     },
-    async execute(_args, exec): Promise<JsonValue> {
+    isConcurrencySafe: () => true,
+    async execute(_args, exec) {
       const [models, running] = await Promise.all([
         listModels(resolved.baseURL, fetchImpl, exec.signal),
         listRunning(resolved.baseURL, fetchImpl, exec.signal).catch(() => []),
@@ -243,21 +291,33 @@ export function apply(ctx: Context, config: Config = {}): void {
         count: models.length,
         totalBytes: models.reduce((sum, model) => sum + model.size, 0),
       }
-      return value as unknown as JsonValue
+      return value
     },
   }))
 
-  ctx.tools.register(defineTool({
+  registerTool('dsh-local-ai: ollama_show', defineTool({
     name: 'ollama_show',
     description: 'Show details for one local Ollama model: parameter size, quantization, and context length.',
     parameters: {
       name: { type: 'string', required: true, description: 'The Ollama model name to inspect.' },
     },
     output: {
-      schema: { type: 'json' },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          name: { type: 'string' },
+          parameterSize: { type: 'string' },
+          quantization: { type: 'string' },
+          family: { type: 'string' },
+          format: { type: 'string' },
+          contextLength: { type: 'integer' },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: renderShow(value) }],
     },
-    async execute(args, exec): Promise<JsonValue> {
+    isConcurrencySafe: () => true,
+    async execute(args, exec) {
       const name = (args as { name: string }).name
       const show = await showModel(resolved.baseURL, name, fetchImpl, exec.signal)
       const value: ShowValue = {
@@ -271,62 +331,101 @@ export function apply(ctx: Context, config: Config = {}): void {
           return contextLength === undefined ? {} : { contextLength }
         })(),
       }
-      return value as unknown as JsonValue
+      return value
     },
   }))
 
-  ctx.tools.register(defineTool({
+  registerTool('dsh-local-ai: ollama_pull', defineTool({
     name: 'ollama_pull',
     description: 'Pull (download) a model into the local Ollama server.',
     parameters: {
       name: { type: 'string', required: true, description: 'The Ollama model name to pull (e.g. llama3.2).' },
     },
     output: {
-      schema: { type: 'json' },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          name: { type: 'string' },
+          status: { type: 'string' },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: renderOperation(value) }],
     },
-    async execute(args, exec): Promise<JsonValue> {
+    isConcurrencySafe: () => false,
+    async execute(args, exec) {
       const name = (args as { name: string }).name
       await requireModelChangeApproval('ollama_pull', name, exec)
       const result = await pullModel(resolved.baseURL, name, fetchImpl, exec.signal)
       // The cached `/api/show` answer for this model predates the pull.
       adapter.invalidateVision(name)
-      return { name, status: result.status } as unknown as JsonValue
+      return { name, status: result.status }
     },
   }))
 
-  ctx.tools.register(defineTool({
+  registerTool('dsh-local-ai: ollama_remove', defineTool({
     name: 'ollama_remove',
     description: 'Remove (delete) a model from the local Ollama server.',
     parameters: {
       name: { type: 'string', required: true, description: 'The Ollama model name to remove.' },
     },
     output: {
-      schema: { type: 'json' },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          name: { type: 'string' },
+          removed: { type: 'boolean' },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: renderOperation(value) }],
     },
-    async execute(args, exec): Promise<JsonValue> {
+    isConcurrencySafe: () => false,
+    async execute(args, exec) {
       const name = (args as { name: string }).name
       await requireModelChangeApproval('ollama_remove', name, exec)
       await removeModel(resolved.baseURL, name, fetchImpl, exec.signal)
       // A removed model must not keep answering from the capability cache.
       adapter.invalidateVision(name)
-      return { name, removed: true } as unknown as JsonValue
+      return { name, removed: true }
     },
   }))
 
-  ctx.tools.register(defineTool({
+  registerTool('dsh-local-ai: ollama_health', defineTool({
     name: 'ollama_health',
     description: 'Check the local Ollama server: whether the process is alive and whether the API responds.',
     parameters: {},
     output: {
-      schema: { type: 'json' },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          api: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              ok: { type: 'boolean' },
+              version: { type: 'string' },
+              error: { type: 'string' },
+            },
+          },
+          process: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              present: { type: 'boolean' },
+              error: { type: 'string' },
+            },
+          },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: renderHealth(value) }],
     },
-    async execute(_args, exec): Promise<JsonValue> {
+    isConcurrencySafe: () => true,
+    async execute(_args, exec) {
       const health = await checkHealth(resolved.baseURL, fetchImpl, ctx.subprocess, resolved.requestTimeoutMs, resolved.graceMs)
       void exec
-      return health as unknown as JsonValue
+      return health
     },
   }))
 

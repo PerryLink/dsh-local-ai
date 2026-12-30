@@ -173,10 +173,13 @@ export class OllamaAdapter extends LlmAdapter {
     })
     try {
       const consumer = new AbortController()
-      const upstream = options.signal === undefined
-        ? consumer.signal
-        : AbortSignal.any([options.signal, consumer.signal])
-      using watchdog = idleWatchdog(upstream, timeoutMs, STREAM_IDLE_TIMEOUT_CODE)
+      const callerSignal = options.signal
+      const onCallerAbort = () => consumer.abort(callerSignal?.reason)
+      if (callerSignal !== undefined) {
+        if (callerSignal.aborted) consumer.abort(callerSignal.reason)
+        else callerSignal.addEventListener('abort', onCallerAbort, { once: true })
+      }
+      using watchdog = idleWatchdog(consumer.signal, timeoutMs, STREAM_IDLE_TIMEOUT_CODE)
       const iterator = this.request(options, resolved, watchdog.signal)[Symbol.asyncIterator]()
       let exhausted = false
       try {
@@ -202,6 +205,7 @@ export class OllamaAdapter extends LlmAdapter {
         if (error instanceof LlmError) throw error
         throw new LlmError(`Ollama API stream from ${sanitizeEndpoint(resolved.baseURL)} failed`, 'TRANSPORT', { cause: error })
       } finally {
+        callerSignal?.removeEventListener('abort', onCallerAbort)
         consumer.abort('Ollama stream consumer stopped')
         if (!exhausted && iterator.return !== undefined) {
           try {
