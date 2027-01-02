@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.49] - 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## [0.2.48] - 2026-12-27
 
 - Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.
